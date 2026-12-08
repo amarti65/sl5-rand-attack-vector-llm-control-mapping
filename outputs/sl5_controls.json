@@ -1,0 +1,542 @@
+[
+ {
+  "id": "AC-2",
+  "oscal_id": "ac-2",
+  "family": "AC",
+  "title": "Account Management",
+  "statement": "a. Define and document the types of accounts allowed and specifically prohibited for use within the system;\n  b. Assign account managers;\n  c. Require [Assignment: organization-defined prerequisites and criteria] for group and role membership;\n  d. Specify:\n    1. Authorized users of the system;\n    2. Group and role membership; and\n    3. Access authorizations (i.e., privileges) and [Assignment: organization-defined attributes (as required)] for each account;\n  e. Require approvals by [Assignment: organization-defined personnel or roles] for requests to create accounts;\n  f. Create, enable, modify, disable, and remove accounts in accordance with [Assignment: organization-defined policy, procedures, prerequisites, and criteria];\n  g. Monitor the use of accounts;\n  h. Notify account managers and [Assignment: organization-defined personnel or roles] within:\n    1. [Assignment: organization-defined time period] when accounts are no longer required;\n    2. [Assignment: organization-defined time period] when users are terminated or transferred; and\n    3. [Assignment: organization-defined time period] when system usage or need-to-know changes for an individual;\n  i. Authorize access to the system based on:\n    1. A valid access authorization;\n    2. Intended system usage; and\n    3. [Assignment: organization-defined attributes (as required)];\n  j. Review accounts for compliance with account management requirements [Assignment: organization-defined frequency];\n  k. Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group; and\n  l. Align account management processes with personnel termination and transfer processes.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "AC-2(13)",
+  "oscal_id": "ac-2.13",
+  "family": "AC",
+  "title": "Disable Accounts for High-risk Individuals",
+  "statement": "Disable accounts of individuals within [Assignment: organization-defined time period] of discovery of [Assignment: organization-defined significant risks].",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "AC-3",
+  "oscal_id": "ac-3",
+  "family": "AC",
+  "title": "Access Enforcement",
+  "statement": "Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "AC-3(2)",
+  "oscal_id": "ac-3.2",
+  "family": "AC",
+  "title": "Dual Authorization",
+  "statement": "Enforce dual authorization for [Assignment: organization-defined privileged commands and/or other actions].",
+  "sl5_guidance": "Organizations define privileged commands and actions requiring dual authorization based on their operational context, with emphasis on operations involving covered models or cryptographic keys protecting them. Dual authorization reduces single-actor compromise risk, which is particularly important given the limitations of private-sector vetting against sophisticated adversaries. At least one person with the most sensitive designation (PS-2) must take part in dual authorization for weight operations.\n\nTechnical enforcement through cryptographic split-knowledge mechanisms or multi-party authorization workflows.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "AC-4",
+  "oscal_id": "ac-4",
+  "family": "AC",
+  "title": "Information Flow Enforcement",
+  "statement": "Enforce approved authorizations for controlling the flow of information within the system and between connected systems based on [All external data must be isolated in staging area; transfer to internal systems permitted only for data that completes screening successfully; data that fails screening must be quarantined and prevented from transfer].",
+  "sl5_guidance": "External data may contain adversarial content including backdoor attacks in training data, jailbreak attempts in inference inputs, and malicious patterns in code (including inputs designed to compromise LLM-based code review or hardening systems). As models handle critical security engineering tasks and sensitive AI research, successful attacks could lead to sabotaged research, exfiltration of covered models, or compromised security outputs. Correlated supply chain attacks targeting both software and AI training data could amplify impact.\n\nThe organization enforces mandatory staging isolation: all external data is received into staging areas physically separated from internal systems. Transfer mechanisms enforce screening requirements, preventing bypass of the isolation boundary. Data remains isolated until automated screening validates it. This architecture prevents unscreened or malicious data from reaching internal systems.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "AC-4(15)",
+  "oscal_id": "ac-4.15",
+  "family": "AC",
+  "title": "Detection of Unsanctioned Information",
+  "statement": "When transferring information between different security domains, examine the information for the presence of [Adversarial content (poisoning attempts, jailbreak attempts, adversarial examples)] and prohibit the transfer of such information in accordance with the [Assignment: organization-defined organization-defined security or privacy policy].",
+  "sl5_guidance": "Adversarial content designed to compromise AI models or data center operations constitutes unsanctioned information. Detection applies to all data that could be consumed as input by AI models: training datasets, evaluation data, prompts, code, configuration files, images, audio, video, and structured data. All supported modalities (text, images, video, audio, code, structured data) must be screened regardless of intended use.\n\nOrganizations determine detection thresholds through risk assessment (per RA-3), balancing false positives against false negatives. Risk-based tiering applies stricter thresholds to higher-risk data (e.g., training data, infrastructure code).\n\nDetection systems must resist adversarial bypass attacks. Robust adversarial content detection remains an open research problem; best-available defensive measures are insufficient against sophisticated adversaries. Organizations invest in research and development to advance detection capabilities, understanding that breakthroughs in adversarial robustness are necessary to fully address this threat. Section 1.3 highlights this as a key open question.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "AC-4(9)",
+  "oscal_id": "ac-4.9",
+  "family": "AC",
+  "title": "Human Reviews",
+  "statement": "Enforce the use of human reviews for [Data quarantined by automated detection systems (AC-4(15))] under the following conditions: [Automated detection systems flag content as potentially malicious; detection systems encounter processing errors or ambiguous cases].",
+  "sl5_guidance": "The organization requires human review of quarantined data before making clearance or rejection decisions. The organization defines review scope based on operational capacity and false positive rates: either all quarantined data or a sample sufficient to validate detection effectiveness.\n\nHuman reviews provide oversight of automated detection, enabling identification of false positives, confirmation of true detections, and discovery of attack patterns not yet captured by automated mechanisms. Higher-risk data receives more intensive review.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "CM-7",
+  "oscal_id": "cm-7",
+  "family": "CM",
+  "title": "Least Functionality",
+  "statement": "a. Configure the system to provide only [Assignment: organization-defined mission-essential capabilities] ; and\n  b. Prohibit or restrict the use of the following functions, ports, protocols, software, and/or services: [Assignment: organization-defined organization-defined prohibited or restricted functions, system ports, protocols, software, and/or services].",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "CM-7(5)",
+  "oscal_id": "cm-7.5",
+  "family": "CM",
+  "title": "Authorized Software \u2014 Allow-by-exception",
+  "statement": "(a) Identify [Assignment: organization-defined software programs];\n  (b) Employ a deny-all, permit-by-exception policy to allow the execution of authorized software programs on the system; and\n  (c) Review and update the list of authorized software programs [Assignment: organization-defined frequency].",
+  "sl5_guidance": "Weight Enclaves employ deny-all, permit-by-exception policies ensuring only vetted code executes with direct access to covered models. Authorized software undergoes testing and evaluation appropriate to the nation-state threat model (see SA-11) and cryptographic signing per SC-12 before deployment. Interactive coding environments are prohibited within Weight Enclaves; all code must complete testing and signing before enclave deployment.\n\nThe broader SL5 Network (outside Weight Enclaves) supports rapid prototyping and experimentation by enabling the execution of code that has not passed the full human review process. A primary use case is automated AI R&D where covered models generate and execute research experiments; these experiments execute in confined physical or virtual machine environments with limited privileges in the broader SL5 Network, not within Weight Enclaves. Organizations apply allow-by-exception principles for software executing outside confined environments, balancing development velocity with security.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "IA-3",
+  "oscal_id": "ia-3",
+  "family": "IA",
+  "title": "Device Identification and Authentication",
+  "statement": "Uniquely identify and authenticate [AI accelerators within Weight Enclaves] before establishing a [Local; remote; network connection] connection.",
+  "sl5_guidance": "AI accelerators authenticate using cryptographic mechanisms anchored in a hardware root of trust. For distributed operation, accelerators authenticate each other before exchanging data, without host-mediated trust.\n\nAccelerators support remote attestation: cryptographically proving their identity and configuration state to remote parties. Attestation enables data providers to verify they are communicating with a legitimate accelerator running authorized firmware before sending sensitive data. Boot measurements collected during secure boot are signed using hardware-protected keys, creating a cryptographic proof that can be verified without trusting the host.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "IR-4",
+  "oscal_id": "ir-4",
+  "family": "IR",
+  "title": "Incident Handling",
+  "statement": "a. Implement an incident handling capability for incidents that is consistent with the incident response plan and includes preparation, detection and analysis, containment, eradication, and recovery;\n  b. Coordinate incident handling activities with contingency planning activities;\n  c. Incorporate lessons learned from ongoing incident handling activities into incident response procedures, training, and testing, and implement the resulting changes accordingly; and\n  d. Ensure the rigor, intensity, scope, and results of incident handling activities are comparable and predictable across the organization.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PE-19",
+  "oscal_id": "pe-19",
+  "family": "PE",
+  "title": "Information Leakage",
+  "statement": "Protect the system from information leakage due to electromagnetic signals emanations.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PE-19(1)",
+  "oscal_id": "pe-19.1",
+  "family": "PE",
+  "title": "National Emissions Policies and Procedures",
+  "statement": "Protect system components, associated data communications, and networks in accordance with national Emissions Security policies and procedures based on the security category or classification of the information.",
+  "sl5_guidance": "Red Zones implement TEMPEST emanations countermeasures informed by TEMPEST/1-92: RF shielding and dedicated power conditioning that prevent electromagnetic signal egress and power-line analysis [9], [17]. In addition, this standard requires that Red Zone shielding and power conditioning resist adversary-controlled active signals, including inbound signal injection used to influence system behavior, and that emissions policies define the permitted energy flows across each Red Zone boundary in both directions. See Section 2 (ICD 705 Facility Requirements) for construction details.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PE-2",
+  "oscal_id": "pe-2",
+  "family": "PE",
+  "title": "Physical Access Authorizations",
+  "statement": "a. Develop, approve, and maintain a list of individuals with authorized access to the facility where the system resides;\n  b. Issue authorization credentials for facility access;\n  c. Review the access list detailing authorized facility access by individuals [Assignment: organization-defined frequency] ; and\n  d. Remove individuals from the facility access list when access is no longer required.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PE-2(3)",
+  "oscal_id": "pe-2.3",
+  "family": "PE",
+  "title": "Restrict Unescorted Access",
+  "statement": "Restrict unescorted access to the facility where the system resides to personnel with [Formal access authorizations for all information contained within the system].",
+  "sl5_guidance": "Unescorted Red Zone access requires both formal physical-access authorization and vetting in proportion to what the person can reach (PS-3). Wherever covered model weights or the keys protecting them can be reached, that vetting is for the most sensitive designation (PS-2). Two authorized individuals must be present at all times (two-person integrity). Anyone without both conditions, including vendors, requires continuous escort by an authorized person who meets them, with all activities logged.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PE-3",
+  "oscal_id": "pe-3",
+  "family": "PE",
+  "title": "Physical Access Control",
+  "statement": "a. Enforce physical access authorizations at [Assignment: organization-defined entry and exit points] by:\n    1. Verifying individual access authorizations before granting access to the facility; and\n    2. Controlling ingress and egress to the facility using [Selection: [Assignment: organization-defined systems or devices] ; guards];\n  b. Maintain physical access audit logs for [Assignment: organization-defined entry or exit points];\n  c. Control access to areas within the facility designated as publicly accessible by implementing the following controls: [Assignment: organization-defined physical access controls];\n  d. Escort visitors and control visitor activity [Assignment: organization-defined circumstances];\n  e. Secure keys, combinations, and other physical access devices;\n  f. Inventory [Assignment: organization-defined physical access devices] every [Assignment: organization-defined frequency] ; and\n  g. Change combinations and keys [Assignment: organization-defined organization-defined frequency] and/or when keys are lost, combinations are compromised, or when individuals possessing the keys or combinations are transferred or terminated.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PE-3(8)",
+  "oscal_id": "pe-3.8",
+  "family": "PE",
+  "title": "Access Control Vestibules",
+  "statement": "Employ access control vestibules at [All Red Zone entry and exit points].",
+  "sl5_guidance": "All Red Zone entry points use access control vestibules (mantraps) with interlocking doors, multi-factor authentication, and anti-tailgating sensors. Mantraps prevent tailgating\u2014following an authorized person through a door\u2014and credential sharing.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PM-12",
+  "oscal_id": "pm-12",
+  "family": "PM",
+  "title": "Insider Threat Program",
+  "statement": "Implement an insider threat program that includes a cross-discipline insider threat incident handling team.",
+  "sl5_guidance": "Continuous monitoring gets more intensive as a position's access grows, from account auditing and, where the law allows, periodic criminal checks for the least sensitive positions to intensive monitoring of compartmented system interactions for the most sensitive. The organization keeps its own monitoring under a government partnership (PS-3); government vetting adds to it.\n\nThe insider threat program coordinates information security, personnel security, legal, HR, and physical security. Escalation triggers protective actions including access suspension (per AC-2(13)) when risk indicators emerge.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PS-2",
+  "oscal_id": "ps-2",
+  "family": "PS",
+  "title": "Position Risk Designation",
+  "statement": "a. Assign a risk designation to all organizational positions;\n  b. Establish screening criteria for individuals filling those positions; and\n  c. Review and update position risk designations [Annually and upon significant changes to position duties or access requirements].",
+  "sl5_guidance": "The organization designates every position by risk, based on its access to covered models and security-critical infrastructure. Positions with custody of covered model weights or of the cryptographic keys protecting them receive the most sensitive designation. How positions are graded below that depends on the vetting path the organization uses (PS-3).",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PS-3",
+  "oscal_id": "ps-3",
+  "family": "PS",
+  "title": "Personnel Screening",
+  "statement": "a. Screen individuals prior to authorizing access to the system; and\n  b. Rescreen individuals in accordance with [Assignment: organization-defined organization-defined conditions requiring rescreening and, where rescreening is so indicated, the frequency of rescreening].",
+  "sl5_guidance": "Personnel with unescorted access to Weight Enclaves must be vetted in proportion to that access. Vetting for the most sensitive positions is an active area of research, and Security Level 5 is developing two paths to meet it [21].\n\nThe first is a formal government partnership that relies on existing government investigation and adjudication authorities. This provides the strongest assurance but requires government participation and may depend on new legal authority.\n\nThe second is the Sensitivity Levels (SenL) Framework, an industry-adapted vetting model that labs can deploy without government participation, though it would benefit greatly from government information-sharing. SenL classifies personnel into levels (SenL-1 through SenL-5) by the sensitivity of the access they hold.\n\nProvisional access during vetting requires compensating controls.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "PS-6",
+  "oscal_id": "ps-6",
+  "family": "PS",
+  "title": "Access Agreements",
+  "statement": "a. Develop and document access agreements for organizational systems;\n  b. Review and update the access agreements [Annually] ; and\n  c. Verify that individuals requiring access to organizational information and systems:\n    1. Sign appropriate access agreements prior to being granted access; and\n    2. Re-sign access agreements to maintain access to organizational systems when access agreements have been updated or [Upon a change in position designation, upon rescreening per PS-3, when agreements are updated, or annually].",
+  "sl5_guidance": "Access agreements get stricter as a position's access grows, within what the law allows. The organization keeps its own agreements under a government partnership (PS-3); government agreements add to them.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "RA-3",
+  "oscal_id": "ra-3",
+  "family": "RA",
+  "title": "Risk Assessment",
+  "statement": "a. Conduct a risk assessment, including:\n    1. Identifying threats to and vulnerabilities in the system;\n    2. Determining the likelihood and magnitude of harm from unauthorized access, use, disclosure, disruption, modification, or destruction of the system, the information it processes, stores, or transmits, and any related information; and\n    3. Determining the likelihood and impact of adverse effects on individuals arising from the processing of personally identifiable information;\n  b. Integrate risk assessment results and risk management decisions from the organization and mission or business process perspectives with system-level risk assessments;\n  c. Document risk assessment results in [Selection: security and privacy plans; risk assessment report; [Assignment: organization-defined document] ];\n  d. Review risk assessment results [Assignment: organization-defined frequency];\n  e. Disseminate risk assessment results to [Assignment: organization-defined personnel or roles] ; and\n  f. Update the risk assessment [Assignment: organization-defined frequency] or when there are significant changes to the system, its environment of operation, or other conditions that may impact the security or privacy state of the system.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SA-11",
+  "oscal_id": "sa-11",
+  "family": "SA",
+  "title": "Developer Testing and Evaluation",
+  "statement": "Require the developer of the system, system component, or system service, at all post-design stages of the system development life cycle, to:\n  a. Develop and implement a plan for ongoing security and privacy control assessments;\n  b. Perform [Selection: unit; integration; system; regression] testing/evaluation [Assignment: organization-defined frequency to conduct] at [Assignment: organization-defined depth and coverage];\n  c. Produce evidence of the execution of the assessment plan and the results of the testing and evaluation;\n  d. Implement a verifiable flaw remediation process; and\n  e. Correct flaws identified during testing and evaluation.",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3]. Testing includes counterfeit detection, verification of component origins, examination of configuration settings, and physical inspection.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SA-17",
+  "oscal_id": "sa-17",
+  "family": "SA",
+  "title": "Developer Security and Privacy Architecture and Design",
+  "statement": "Require the developer of the system, system component, or system service to produce a design specification and security and privacy architecture that:\n  a. Is consistent with the organization\u2019s security and privacy architecture that is an integral part the organization\u2019s enterprise architecture;\n  b. Accurately and completely describes the required security and privacy functionality, and the allocation of controls among physical and logical components; and\n  c. Expresses how individual security and privacy functions, mechanisms, and services work together to provide required security and privacy capabilities and a unified approach to protection.",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3]. Architecture decisions should address security and resilience considerations, including component selection strategies that enable availability through multiple supplier options.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SA-20",
+  "oscal_id": "sa-20",
+  "family": "SA",
+  "title": "Customized Development of Critical Components",
+  "statement": "Reimplement or custom develop the following critical system components: [Assignment: organization-defined critical system].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for customized development of critical components where supply chain risk is unacceptable, including maintaining source code, build scripts, and tests to ensure continued maintenance capability.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SA-21",
+  "oscal_id": "sa-21",
+  "family": "SA",
+  "title": "Developer Screening",
+  "statement": "Require that the developer of [Assignment: organization-defined system, systems component, or system service]:\n  a. Has appropriate access authorizations as determined by assigned [Assignment: organization-defined official government duties] ; and\n  b. Satisfies the following additional personnel screening criteria: [Assignment: organization-defined additional personnel screening criteria].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for screening personnel with access to hardware development environments or critical components, including validation processes for both internal developers and key personnel from system integrators. External developer personnel are designated by risk in the same way as internal staff (PS-2).",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SA-4",
+  "oscal_id": "sa-4",
+  "family": "SA",
+  "title": "Acquisition Process",
+  "statement": "Include the following requirements, descriptions, and criteria, explicitly or by reference, using [Selection: standardized contract language; [Assignment: organization-defined contract language] ] in the acquisition contract for the system, system component, or system service:\n  a. Security and privacy functional requirements;\n  b. Strength of mechanism requirements;\n  c. Security and privacy assurance requirements;\n  d. Controls needed to satisfy the security and privacy requirements.\n  e. Security and privacy documentation requirements;\n  f. Requirements for protecting security and privacy documentation;\n  g. Description of the system development environment and environment in which the system is intended to operate;\n  h. Allocation of responsibility or identification of parties responsible for information security, privacy, and supply chain risk management; and\n  i. Acceptance criteria.",
+  "sl5_guidance": "AI Accelerator Security Features: Acquisition contracts for AI accelerators specify hardware security features as functional requirements: integrated root-of-trust with hardware-provisioned identity (SC-28(3)), device-controlled memory isolation (SC-49), interconnect encryption (SC-8(1)), execution integrity verification (SI-7(9), SI-7(10), SI-7(15)), attestation capability (IA-3), and tamper protection (SR-9, SR-9(1)).\n\nThese features require advance engagement with chip providers\u2014security features must be designed into silicon before tapeout. Organizations communicate requirements during architecture and design phases, not after chips are available, and include provisions for pre-acceptance assessment (SR-5(2)).\n\nShielded Rack Enclosures: Nation-state adversaries can extract sensitive information from electromagnetic emissions. Advanced AI models could potentially modulate EM emissions for covert communication. Facility-level shielding (per Section 2) protects the perimeter; shielded rack enclosures provide defense in depth or internal compartmentalization.\n\nShielded rack enclosures meeting the NSA 94-106 Figure 1 attenuation requirements at each of its test frequencies (1 kHz through 10 GHz) [10], or an equivalent verified design, are required for systems within Weight Enclaves processing covered models. Organizations may deploy shielded racks for other systems based on threat modeling.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-12",
+  "oscal_id": "sc-12",
+  "family": "SC",
+  "title": "Cryptographic Key Establishment and Management",
+  "statement": "Establish and manage cryptographic keys when cryptography is employed within the system in accordance with the following key management requirements: [Assignment: organization-defined requirements].",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-13",
+  "oscal_id": "sc-13",
+  "family": "SC",
+  "title": "Cryptographic Protection",
+  "statement": "a. Determine the [Assignment: organization-defined cryptographic uses] ; and\n  b. Implement the following types of cryptography required for each specified cryptographic use: [Assignment: organization-defined types of cryptography].",
+  "sl5_guidance": "This standard requires post-quantum (quantum-resistant) cryptographic algorithms for inline network encryptors at inter-facility boundaries per SC-8(1); the specific algorithms are selected in accordance with current guidance from a recognized national cryptographic authority and are not fixed by this standard. Cryptographic uses and types for other contexts are specified by applicable frameworks and organizational policies (CNSSI 1253 requires NIST FIPS-compliant key-management processes for unclassified NSS [4]; CNSS Policy 15 requires NSA-approved cryptography to protect national security systems [27]).",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-15",
+  "oscal_id": "sc-15",
+  "family": "SC",
+  "title": "Collaborative Computing Devices and Applications",
+  "statement": "a. Prohibit remote activation of collaborative computing devices and applications with the following exceptions: [Assignment: organization-defined exceptions where remote activation is to be allowed] ; and\n  b. Provide an explicit indication of use to users physically present at the devices.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-15(3)",
+  "oscal_id": "sc-15.3",
+  "family": "SC",
+  "title": "Disabling and Removal in Secure Work Areas",
+  "statement": "Disable or remove collaborative computing devices and applications from [All systems and devices] in [Red Zones].",
+  "sl5_guidance": "No wireless devices or collaborative computing devices (cameras, microphones, video conferencing) are permitted in Red Zones. All equipment must be hardwired with wireless capabilities physically removed or disabled.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-28",
+  "oscal_id": "sc-28",
+  "family": "SC",
+  "title": "Protection of Information at Rest",
+  "statement": "Protect the [Selection: confidentiality; integrity] of the following information at rest: [Assignment: organization-defined information at rest].",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-28(3)",
+  "oscal_id": "sc-28.3",
+  "family": "SC",
+  "title": "Cryptographic Keys",
+  "statement": "Provide protected storage for cryptographic keys [Hardware-protected key store].",
+  "sl5_guidance": "AI accelerators within Weight Enclaves provide a dedicated secure element for cryptographic keys used in encrypted data paths and attestation. The host system cannot access this key storage.\n\nHardware-provisioned identity keys (e.g., e-fuse keys embedded during manufacturing) serve as the accelerator\u2019s unforgeable identity, enabling the accelerator to prove its identity to remote parties.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-29",
+  "oscal_id": "sc-29",
+  "family": "SC",
+  "title": "Heterogeneity",
+  "statement": "Employ a diverse set of information technologies for the following system components in the implementation of the system: [Inline network encryptors at facility boundaries (at least two encryptors from different suppliers per inter-facility connection)].",
+  "sl5_guidance": "The organization deploys at least two inline network encryptors from different suppliers in series for each inter-facility connection, consistent with the NSA \u201cRule of Two\u201d [11]. Different suppliers means different manufacturers or companies producing the encryptors. This heterogeneity protects against supplier-specific implementation vulnerabilities in firmware, hardware design, key management implementations, or protocol handling. Supplier diversity alone does not provide cryptographic diversity: the two layers must not share a cryptographic hardness assumption, so each encryptor implements quantum-resistant protection from a different algorithm family (e.g., a lattice-based KEM in one layer and a symmetric pre-shared-key construction or code-based KEM in the other), ensuring a single cryptanalytic breakthrough cannot defeat both layers.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-32",
+  "oscal_id": "sc-32",
+  "family": "SC",
+  "title": "System Partitioning",
+  "statement": "Partition the system into [Assignment: organization-defined system components] residing in separate [Selection: physical; logical] domains or environments based on [Assignment: organization-defined circumstances for the physical or logical separation of components].",
+  "sl5_guidance": "Weight Enclaves constitute separate physical and logical domains within the SL5 Network. This partitioning protects covered models from unauthorized access by other SL5 Network components while enabling interactions through managed interfaces per SC-7(21). Separation is enforced through network segmentation, access controls, and physical isolation.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-49",
+  "oscal_id": "sc-49",
+  "family": "SC",
+  "title": "Hardware-enforced Separation and Policy Enforcement",
+  "statement": "Implement hardware-enforced separation and policy enforcement mechanisms between [AI accelerator secure execution environment; host system].",
+  "sl5_guidance": "AI accelerators within Weight Enclaves implement hardware-enforced separation establishing the accelerator as an independent security domain from the host. The accelerator prevents memory access from the host to regions containing sensitive data via DMA or other mechanism. This configuration is controlled by the accelerator and not the host. The host cannot override these policies even with privileged access.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-7",
+  "oscal_id": "sc-7",
+  "family": "SC",
+  "title": "Boundary Protection",
+  "statement": "a. Monitor and control communications at the external managed interfaces to the system and at key internal managed interfaces within the system;\n  b. Implement subnetworks for publicly accessible system components that are [Not applicable - SL5 Network contains no publicly accessible system components] separated from internal organizational networks; and\n  c. Connect to external networks or systems only through managed interfaces consisting of boundary protection devices arranged in accordance with an organizational security and privacy architecture.",
+  "sl5_guidance": "The SL5 Network encompasses SL5 model development, training, and deployment operations. External network connections are prohibited to prevent unauthorized access and exfiltration while supporting SL5 activities.\n\nThe SL5 Network may span multiple physical locations connected through managed interfaces with encrypted channels. Network access locations implement physical security per PE family controls.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-7(10)",
+  "oscal_id": "sc-7.10",
+  "family": "SC",
+  "title": "Prevent Exfiltration",
+  "statement": "(a) Prevent the exfiltration of information; and\n  (b) Conduct exfiltration tests [Assignment: organization-defined frequency].",
+  "sl5_guidance": "Organizations prevent exfiltration of covered models through physical bandwidth limitation on outbound flows from Weight Enclaves. Hardware-enforced rate limiting provides deterministic throughput caps that prevent weight exfiltration, even if attempts go undetected. This assumes covered models are substantially larger than required outputs crossing the boundary; if this assumption does not hold, alternative controls are required. Limits are calibrated based on model size and organizational threat model to make weight exfiltration infeasible within acceptable time scales.\n\nBoundary bandwidth may be preserved through multiple strategies: placing systems requiring high data volumes within the Weight Enclave per SC-7(21) to avoid boundary bandwidth consumption entirely, or minimizing outbound data volume by processing outputs within the Weight Enclave before transfer. Examples include stripping thinking tokens from inference responses, aggregating results, extracting only necessary information, or exfiltrating high-level experiment plans to be implemented by less capable models running in the broader SL5 Network.\n\nOrganizations implement additional exfiltration prevention mechanisms, such as bandwidth accounting and monitoring, detection and response capabilities per SI-4 and IR-4, monitoring for steganography, and traffic profile analysis. Physical bandwidth limitation serves as the hard cap that bounds exfiltration risk even if other mechanisms are bypassed or detection fails.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-7(21)",
+  "oscal_id": "sc-7.21",
+  "family": "SC",
+  "title": "Isolation of System Components",
+  "statement": "Employ boundary protection mechanisms to isolate [Weight Enclaves (air-gapped subnetworks hosting covered models and weight-accessing systems)] supporting [Model training, inference, fine-tuning, mechanistic interpretability, and other operations requiring direct weight access].",
+  "sl5_guidance": "Weight Enclaves isolate systems requiring direct access to covered models within the SL5 Network. This isolation protects against weight exfiltration while enabling operations such as training, inference, fine-tuning, and mechanistic interpretability. Boundary protection mechanisms enable code deployment and API access while preventing weight exfiltration.\n\nEach Weight Enclave resides in a single physical facility. Multiple Weight Enclaves may be established at different facilities, but may not be directly connected via network. Transfers exceeding the Weight Enclave outbound bandwidth limit must occur via encrypted physical media with appropriate physical safeguards. This has significant implications for geographically distributed training; Section 1.3 highlights this as a key open question.\n\nSystems not requiring direct weight access operate outside Weight Enclaves, including lower-risk models. Weight Enclaves execute only authorized software (CM-7(5)).",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-8",
+  "oscal_id": "sc-8",
+  "family": "SC",
+  "title": "Transmission Confidentiality and Integrity",
+  "statement": "Protect the [Selection: confidentiality; integrity] of transmitted information.",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-8(1)",
+  "oscal_id": "sc-8.1",
+  "family": "SC",
+  "title": "Cryptographic Protection",
+  "statement": "Implement cryptographic mechanisms to [Prevent unauthorized disclosure; detect changes] during transmission.",
+  "sl5_guidance": "Accelerator Interconnect Encryption: AI accelerators within Weight Enclaves cryptographically protect all data transmitted over chip-to-chip interconnects (e.g., NVLink, UALink, custom fabrics). Hardware-level encryption prevents interception from physical interconnects during distributed operation.\n\nInterconnect encryption protects data between accelerators; end-to-end encryption (where data arrives encrypted from origin and is re-encrypted before host-accessible export) protects data from host access at trust boundary crossings. Both are required. The accelerator must revoke host memory access before decrypting incoming data and complete encryption before restoring host access.\n\nInter-Facility Encryption: The organization implements cryptographic protection for all inter-facility network traffic within the SL5 Network using inline network encryptors deployed at facility boundaries. Inline network encryptors must implement post-quantum (quantum-resistant) cryptographic algorithms. The organization selects specific algorithms and parameters in accordance with current guidance from a recognized national cryptographic authority (e.g., NIST post-quantum cryptography standards or the NSA CNSA 2.0 suite [25], [26]); this standard does not mandate a specific algorithm. Whether or not FIPS-validated, each inline network encryptor must implement protections equivalent to the non-algorithm requirements of FIPS 140-3 Security Level 3 [28], including tamper-resistant and tamper-evident physical protection, identity-based operator authentication, self-tests, and secure management and zeroization of sensitive security parameters. Key management procedures must securely provision, synchronize where applicable, rotate, recover, revoke, and zeroize keys across corresponding endpoints; plaintext secret or private key entry or output requires a trusted channel and split knowledge. The organization deploys at least two inline network encryptors from different suppliers in series at each inter-facility connection per SC-29.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SC-8(5)",
+  "oscal_id": "sc-8.5",
+  "family": "SC",
+  "title": "Protected Distribution System",
+  "statement": "Implement [Protected Distribution System per CNSSI 7003 [8]] to [Prevent unauthorized disclosure; detect changes to information] during transmission.",
+  "sl5_guidance": "All Weight Enclave network traffic leaving the Red Zone perimeter requires PDS per CNSSI 7003. Unlike standard SCIF requirements (which apply only to unencrypted traffic), SL5 requires PDS for all Weight Enclave traffic including encrypted inter-building connections.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SI-3",
+  "oscal_id": "si-3",
+  "family": "SI",
+  "title": "Malicious Code Protection",
+  "statement": "a. Implement [Selection: signature-based; non-signature-based] malicious code protection mechanisms at system entry and exit points to detect and eradicate malicious code;\n  b. Automatically update malicious code protection mechanisms as new releases are available in accordance with organizational configuration management policy and procedures;\n  c. Configure malicious code protection mechanisms to:\n    1. Perform periodic scans of the system [Assignment: organization-defined frequency] and real-time scans of files from external sources at [Selection: endpoint; network entry and exit points] as the files are downloaded, opened, or executed in accordance with organizational policy; and\n    2. [Selection: block malicious code; quarantine malicious code; take [Assignment: organization-defined action] ] ; and send alert to [Assignment: organization-defined personnel or roles] in response to malicious code detection; and\n  d. Address the receipt of false positives during malicious code detection and eradication and the resulting potential impact on the availability of the system.",
+  "sl5_guidance": "Adversarial content in AI model inputs (poisoned training data, jailbreak attempts, adversarial examples) is treated as malicious code. Standard malicious code protection mechanisms apply, including automated detection updates, alerting, and false positive handling.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SI-3(10)",
+  "oscal_id": "si-3.10",
+  "family": "SI",
+  "title": "Malicious Code Analysis",
+  "statement": "(a) Employ the following tools and techniques to analyze the characteristics and behavior of malicious code: [Assignment: organization-defined tools and techniques] ; and\n  (b) Incorporate the results from malicious code analysis into organizational incident response and flaw remediation processes.",
+  "sl5_guidance": "The organization retains samples of detected adversarial content for analysis to understand attack mechanisms and improve detection capabilities. Analysis techniques vary based on attack type and available research, as effective analysis methods for adversarial AI content remain an active research area.\n\nAnalysis results feed continuous improvement: updating detection systems, refining thresholds, and identifying detection vulnerabilities. The organization tracks attack patterns and collects indicators of compromise (IOCs) from internal detections and external threat intelligence sources, distributing IOCs to detection developers, reviewers, and security operations.\n\nThe organization tracks which data was screened with which detector versions to enable re-scanning when detection capabilities improve significantly.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SI-4",
+  "oscal_id": "si-4",
+  "family": "SI",
+  "title": "System Monitoring",
+  "statement": "a. Monitor the system to detect:\n    1. Attacks and indicators of potential attacks in accordance with the following monitoring objectives: [Assignment: organization-defined monitoring objectives] ; and\n    2. Unauthorized local, network, and remote connections;\n  b. Identify unauthorized use of the system through the following techniques and methods: [Assignment: organization-defined techniques and methods];\n  c. Invoke internal monitoring capabilities or deploy monitoring devices:\n    1. Strategically within the system to collect organization-determined essential information; and\n    2. At ad hoc locations within the system to track specific types of transactions of interest to the organization;\n  d. Analyze detected events and anomalies;\n  e. Adjust the level of system monitoring activity when there is a change in risk to organizational operations and assets, individuals, other organizations, or the Nation;\n  f. Obtain legal opinion regarding system monitoring activities; and\n  g. Provide [Assignment: organization-defined system monitoring information] to [Assignment: organization-defined personnel or roles] [Selection: as needed; [Assignment: organization-defined frequency] ].",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SI-7",
+  "oscal_id": "si-7",
+  "family": "SI",
+  "title": "Software, Firmware, and Information Integrity",
+  "statement": "a. Employ integrity verification tools to detect unauthorized changes to the following software, firmware, and information: [Assignment: organization-defined organization-defined software, firmware, and information] ; and\n  b. Take the following actions when unauthorized changes to the software, firmware, and information are detected: [Assignment: organization-defined organization-defined actions].",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SI-7(10)",
+  "oscal_id": "si-7.10",
+  "family": "SI",
+  "title": "Protection of Boot Firmware",
+  "statement": "Implement the following mechanisms to protect the integrity of boot firmware in [Cryptographic verification using manufacturer-provisioned keys; hardware-protected firmware storage]: [AI accelerators within Weight Enclaves].",
+  "sl5_guidance": "AI accelerators accept only manufacturer-signed firmware, verified using keys embedded in hardware during manufacturing. The accelerator rejects unsigned or incorrectly signed firmware even with full host system access.\n\nFirmware protection is essential because firmware implements all other security mechanisms. If an attacker can modify firmware, they can disable memory isolation, attestation, and encrypted data paths.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SI-7(15)",
+  "oscal_id": "si-7.15",
+  "family": "SI",
+  "title": "Code Authentication",
+  "statement": "Implement cryptographic mechanisms to authenticate the following software or firmware components prior to installation: [All code executing on AI accelerators within Weight Enclaves, including operator binaries].",
+  "sl5_guidance": "AI accelerators verify that code is cryptographically signed before execution. This extends beyond firmware to operator binaries composing workload execution.\n\nThe organization ensures that approved workloads cannot be exploited by a compromised host to exfiltrate confidential information. Beyond verifying that individual operations do not leak data, this requires preventing composition attacks where small operations are sequenced to construct exfiltration channels.\n\nExample approaches include task sequence verification, where firmware ensures operations execute in an approved sequence preventing a host from constructing malicious workflows, and restricting workloads to fused kernels that have been verified to not exfiltrate data individually or through composition.\n\nOrganizations implement continuous attestation verification with tamper-evident logging.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SI-7(9)",
+  "oscal_id": "si-7.9",
+  "family": "SI",
+  "title": "Verify Boot Process",
+  "statement": "Verify the integrity of the boot process of the following system components: [Assignment: organization-defined system components].",
+  "sl5_guidance": "AI accelerators verify boot integrity using hardware-based mechanisms rooted in the hardware root-of-trust. Boot measurements are stored for attestation (IA-3), enabling remote verification that the accelerator booted with authorized firmware. Boot process verification for other system components is specified by applicable frameworks (CNSSI 1253 specifies boot integrity verification for all components that support it) and organizational policies.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-10",
+  "oscal_id": "sr-10",
+  "family": "SR",
+  "title": "Inspection of Systems or Components",
+  "statement": "Inspect the following systems or system components [Selection: at random; at [Assignment: organization-defined frequency] ; upon [Assignment: organization-defined indications of need for inspection] ] to detect tampering: [Assignment: organization-defined systems or system components].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for physical inspection of critical hardware components prior to initial use and periodically thereafter, using techniques such as radiographic examination, material analysis, and electrical testing.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-11",
+  "oscal_id": "sr-11",
+  "family": "SR",
+  "title": "Component Authenticity",
+  "statement": "a. Develop and implement anti-counterfeit policy and procedures that include the means to detect and prevent counterfeit components from entering the system; and\n  b. Report counterfeit system components to [Selection: source of counterfeit component; [Assignment: organization-defined external reporting organizations] ; [Assignment: organization-defined personnel or roles] ].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for prevention of counterfeit components through use of qualified bidders lists (QBL) and qualified manufacturers lists (QML). While not available to private companies unless contracting for the government, the Trusted Foundry program could be useful for some components if government cooperation is available [22].",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-3",
+  "oscal_id": "sr-3",
+  "family": "SR",
+  "title": "Supply Chain Controls and Processes",
+  "statement": "a. Establish a process or processes to identify and address weaknesses or deficiencies in the supply chain elements and processes of [Assignment: organization-defined system or system component] in coordination with [Assignment: organization-defined supply chain personnel];\n  b. Employ the following controls to protect against supply chain risks to the system, system component, or system service and to limit the harm or consequences from supply chain-related events: [Assignment: organization-defined supply chain controls] ; and\n  c. Document the selected and implemented supply chain processes and controls in [Selection: security and privacy plans; supply chain risk management plan; [Assignment: organization-defined document] ].",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-3(1)",
+  "oscal_id": "sr-3.1",
+  "family": "SR",
+  "title": "Diverse Supply Base",
+  "statement": "Employ a diverse set of sources for the following system components and services: [Assignment: organization-defined organization-defined system components and services].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for diversifying the supply base to eliminate single points of failure, particularly for critical components where feasible. Where market constraints limit supplier diversity, apply compensating supply chain risk mitigations.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-3(3)",
+  "oscal_id": "sr-3.3",
+  "family": "SR",
+  "title": "Sub-tier Flow Down",
+  "statement": "Ensure that the controls included in the contracts of prime contractors are also included in the contracts of subcontractors.",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for contractual flow-down of security requirements from prime contractors to relevant sub-tier contractors throughout the supply chain, with due diligence on upstream dependencies including fourth- and fifth-party suppliers.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-5",
+  "oscal_id": "sr-5",
+  "family": "SR",
+  "title": "Acquisition Strategies, Tools, and Methods",
+  "statement": "Employ the following acquisition strategies, contract tools, and procurement methods to protect against, identify, and mitigate supply chain risks: [Assignment: organization-defined strategies, tools, and methods].",
+  "sl5_guidance": "",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-5(2)",
+  "oscal_id": "sr-5.2",
+  "family": "SR",
+  "title": "Assessments Prior to Selection, Acceptance, Modification, or Update",
+  "statement": "Assess the system, system component, or system service prior to selection, acceptance, modification, or update.",
+  "sl5_guidance": "Organizations assess a sample of AI accelerators before acceptance to verify that hardware security features function as specified: that memory isolation prevents host access, attestation produces valid cryptographic proofs, and firmware verification rejects unsigned code.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-6",
+  "oscal_id": "sr-6",
+  "family": "SR",
+  "title": "Supplier Assessments and Reviews",
+  "statement": "Assess and review the supply chain-related risks associated with suppliers or contractors and the system, system component, or system service they provide [Assignment: organization-defined frequency].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for rigorous, continuous assessment of all suppliers against consistent baseline criteria evaluating security, integrity, resilience, quality, trustworthiness, and authenticity.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-9",
+  "oscal_id": "sr-9",
+  "family": "SR",
+  "title": "Tamper Resistance and Detection",
+  "statement": "Implement a tamper protection program for the system, system component, or system service.",
+  "sl5_guidance": "AI accelerators within Weight Enclaves implement comprehensive tamper protection. Sensitive data must exist unencrypted during computation, making the compute cores attractive targets for physical attack. Tamper protection extends to all contexts where confidential data exists in plaintext\u2014not just the root-of-trust components.\n\nSpecific mechanisms are determined based on threat model and risk assessment. Detection mechanisms identify tampering attempts; response mechanisms may include zeroization of sensitive data.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-9(1)",
+  "oscal_id": "sr-9.1",
+  "family": "SR",
+  "title": "Multiple Stages of System Development Life Cycle",
+  "statement": "Employ anti-tamper technologies, tools, and techniques throughout the system development life cycle.",
+  "sl5_guidance": "Chip providers employ anti-tamper technologies throughout the accelerator development lifecycle, including design, manufacturing, and integration phases. An attacker who can modify the chip during manufacturing can install hardware backdoors that bypass all other security mechanisms.",
+  "base_source": "NIST SP 800-53 Rev 5.2.0 OSCAL @78650f02"
+ },
+ {
+  "id": "SR-13",
+  "oscal_id": "sr-13",
+  "family": "SR",
+  "title": "Supplier Inventory",
+  "statement": "a. Develop, document, and maintain an inventory of suppliers that:\n1. Accurately and minimally reflects the organization\u2019s tier one suppliers that may present a cybersecurity risk in the supply chain [Assignment: organization-defined parameters for determining tier one supply chain];\n2. Is at the level of granularity deemed necessary for assessing criticality and supply chain risk, tracking, and reporting;\n3. Documents the following information for each tier one supplier (e.g., prime contractor): review and update supplier inventory [Assignment: enterprise-defined frequency].\ni. Unique identify for procurement instrument (i.e., contract, task, or delivery order);\nii. Description of the supplied products and/or services;\niii. Program, project, and/or system that uses the supplier\u2019s products and/or services; and\niv. Assigned criticality level that aligns to the criticality of the program, project, and/or system (or component of system).\nb. Review and update the supplier inventory [Assignment: enterprise-defined frequency].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for maintaining a comprehensive, criticality-based inventory of all suppliers documenting supplier identities, products provided, and assigned risk levels.",
+  "base_source": "NIST SP 800-161r1-upd1 (May 2022), PDF p. with printed page 162, SHA-256 d2bacbf4\u2026"
+ }
+]

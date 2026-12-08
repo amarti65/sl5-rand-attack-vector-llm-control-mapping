@@ -1,0 +1,6 @@
+{
+ "id": "SR-13",
+ "title": "Supplier Inventory",
+ "statement": "a. Develop, document, and maintain an inventory of suppliers that:\n1. Accurately and minimally reflects the organization\u2019s tier one suppliers that may present a cybersecurity risk in the supply chain [Assignment: organization-defined parameters for determining tier one supply chain];\n2. Is at the level of granularity deemed necessary for assessing criticality and supply chain risk, tracking, and reporting;\n3. Documents the following information for each tier one supplier (e.g., prime contractor): review and update supplier inventory [Assignment: enterprise-defined frequency].\ni. Unique identify for procurement instrument (i.e., contract, task, or delivery order);\nii. Description of the supplied products and/or services;\niii. Program, project, and/or system that uses the supplier\u2019s products and/or services; and\niv. Assigned criticality level that aligns to the criticality of the program, project, and/or system (or component of system).\nb. Review and update the supplier inventory [Assignment: enterprise-defined frequency].",
+ "source": "NIST SP 800-161r1-upd1 (May 2022), PDF p. with printed page 162, SHA-256 d2bacbf4\u2026"
+}

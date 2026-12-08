@@ -1,0 +1,130 @@
+{"control": "CM-7", "vector": "MWAV-10", "verdict": "under-credit", "target": "B", "suggested": "Conditional", "reason": "Restricting org-defined protocols can exclude publicly suspect algorithms (e.g. Dual_EC); A states a concrete condition hindering S3 adoption."}
+{"control": "CM-7(5)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "IR-4", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "RA-3", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-11", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-17", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-20", "vector": "MWAV-10", "verdict": "over-credit", "target": "both", "suggested": "Conditional", "reason": "Custom development applies only to org-defined critical components and still implements standard algorithms that may be backdoored; S1 influence is not hindered."}
+{"control": "SA-21", "vector": "MWAV-10", "verdict": "over-credit", "target": "A", "suggested": "Conditional", "reason": "Developer screening covers org-defined components only; the state actor works through external standards or vendors, not screened developers. B's condition fits."}
+{"control": "SA-4", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-29", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-32", "vector": "MWAV-10", "verdict": "over-credit", "target": "A", "suggested": "Conditional", "reason": "Partitioning fails if the backdoored mechanism is the enclave's own access control or encryption; B's condition is needed."}
+{"control": "SC-7", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-7(10)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-7(21)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-8(1)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-8(5)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SI-4", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-10", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-11", "vector": "MWAV-10", "verdict": "over-credit", "target": "A", "suggested": "None", "reason": "Anti-counterfeit procedures target non-genuine parts; this vector's backdoors sit in genuine vendor products and standards."}
+{"control": "SR-3", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-3(1)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-3(3)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-5", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-5(2)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-6", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-9(1)", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-13", "vector": "MWAV-10", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "AC-2", "vector": "MWAV-19", "verdict": "under-credit", "target": "A", "suggested": "Conditional", "reason": "SL5 Network has no public components, so API users are approved accounts; approval hinders S1 for outsiders, as B conditions."}
+{"control": "AC-2(13)", "vector": "MWAV-19", "verdict": "over-credit", "target": "B", "suggested": "Supporting", "reason": "Disabling accounts after risk discovery is a response to detected extraction, not a hindrance to querying itself."}
+{"control": "AC-4(15)", "vector": "MWAV-19", "verdict": "over-credit", "target": "A", "suggested": "None", "reason": "Control screens for poisoning, jailbreaks, adversarial examples; ordinary extraction queries are not that content, so the condition is not what is required."}
+{"control": "AC-4(9)", "vector": "MWAV-19", "verdict": "over-credit", "target": "A", "suggested": "None", "reason": "Human review applies only to AC-4(15)-quarantined data; extraction queries would not be quarantined, so no contribution."}
+{"control": "CM-7", "vector": "MWAV-19", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "IR-4", "vector": "MWAV-19", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "RA-3", "vector": "MWAV-19", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-7", "vector": "MWAV-19", "verdict": "under-credit", "target": "A", "suggested": "Direct", "reason": "SC-7 itself states no publicly accessible components and prohibits external connections, so A's condition is already required; outsiders cannot obtain API access."}
+{"control": "SC-7(10)", "vector": "MWAV-19", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SI-3", "vector": "MWAV-19", "verdict": "over-credit", "target": "A", "suggested": "None", "reason": "Treating adversarial examples as malicious code does not cover ordinary-looking extraction queries; condition goes beyond the control's scope."}
+{"control": "SI-3(10)", "vector": "MWAV-19", "verdict": "over-credit", "target": "A", "suggested": "None", "reason": "Analysis covers retained adversarial-content samples; extraction queries are not detected malicious code, so it does not support detection of S3."}
+{"control": "SI-4", "vector": "MWAV-19", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "AC-3(2)", "vector": "MWAV-22", "verdict": "over-credit", "target": "both", "suggested": "Conditional", "reason": "Split knowledge protects key entry/authorization; a side channel captures the key during use, where it is assembled. Same as AC-3(2) Conditional elsewhere."}
+{"control": "CM-7(5)", "vector": "MWAV-22", "verdict": "under-credit", "target": "B", "suggested": "Conditional", "reason": "Deny-all execution in Weight Enclaves stops attacker code co-residing to measure cache channels (S1 resource sharing); not physical emanations."}
+{"control": "IR-4", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-19", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-19(1)", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-2", "vector": "MWAV-22", "verdict": "over-credit", "target": "both", "suggested": "Supporting", "reason": "An access list alone does not stop anyone; enforcement is PE-3. Rated Supporting for PE-2 in other vectors."}
+{"control": "PE-2(3)", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3(8)", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PM-12", "vector": "MWAV-22", "verdict": "under-credit", "target": "B", "suggested": "Supporting", "reason": "Insider threat program can detect an insider placing measurement equipment; Supporting, consistent with PM-12 on MWAV-28."}
+{"control": "RA-3", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-4", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-12", "vector": "MWAV-22", "verdict": "over-credit", "target": "A", "suggested": "Supporting", "reason": "Key management requirements are org-defined; rotation does not stop prompt use of a recovered key. Enabling at most, as SC-12 elsewhere."}
+{"control": "SC-15", "vector": "MWAV-22", "verdict": "over-credit", "target": "B", "suggested": "Conditional", "reason": "Prohibition has org-defined exceptions and covers only capture via collaborative devices; outright removal is SC-15(3)."}
+{"control": "SC-15(3)", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-28(3)", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-29", "vector": "MWAV-22", "verdict": "under-credit", "target": "B", "suggested": "Conditional", "reason": "Two layers with distinct algorithm families mean one recovered key does not decrypt inter-facility traffic; narrow but real."}
+{"control": "SC-32", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-49", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-7", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-7(10)", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-7(21)", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-8(1)", "vector": "MWAV-22", "verdict": "over-credit", "target": "A", "suggested": "None", "reason": "Side channels target key operations in compute; link encryption leaves ciphertext on links and does not stop key leakage."}
+{"control": "SC-8(5)", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SI-4", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-10", "vector": "MWAV-22", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "AC-3", "vector": "MWAV-27", "verdict": "under-credit", "target": "A", "suggested": "Direct", "reason": "Logical access enforcement on weight systems hinders S6 copying even after physical entry; B names the clearly hindered step."}
+{"control": "AC-3(2)", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "CM-7", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "CM-7(5)", "vector": "MWAV-27", "verdict": "under-credit", "target": "A", "suggested": "Conditional", "reason": "Deny-all execution in enclaves hinders running copy tools at S6, unless physical access bypasses it, as B states."}
+{"control": "IR-4", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-2", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-2(3)", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3(8)", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "RA-3", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-11", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-4", "vector": "MWAV-27", "verdict": "under-credit", "target": "B", "suggested": "Supporting", "reason": "Contracts require accelerator tamper protection, enabling SR-9; Supporting, as SA-4 is rated on MWAV-28."}
+{"control": "SC-28", "vector": "MWAV-27", "verdict": "over-credit", "target": "B", "suggested": "Conditional", "reason": "SC-28 leaves confidentiality selection and covered information org-defined with no SL5 guidance; protection of weights is conditional."}
+{"control": "SC-28(3)", "vector": "MWAV-27", "verdict": "over-credit", "target": "B", "suggested": "Conditional", "reason": "Secure element holds keys for data paths and attestation; it hinders use of copied weights only if they are encrypted with those keys."}
+{"control": "SC-32", "vector": "MWAV-27", "verdict": "under-credit", "target": "B", "suggested": "Direct", "reason": "Guidance states separation is enforced by physical isolation, an added barrier to reaching weight systems; B's condition is already met."}
+{"control": "SC-7", "vector": "MWAV-27", "verdict": "under-credit", "target": "B", "suggested": "Conditional", "reason": "External-connection ban blocks remote exploitation of cameras or locks if they sit within the SL5 Network; stated condition is plausible."}
+{"control": "SC-7(10)", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SI-4", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SI-7", "vector": "MWAV-27", "verdict": "over-credit", "target": "A", "suggested": "Supporting", "reason": "Integrity verification detects changes; actions are org-defined. Detection is Supporting, not a hindrance to S2."}
+{"control": "SR-9", "vector": "MWAV-27", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "AC-3(2)", "vector": "MWAV-28", "verdict": "over-credit", "target": "B", "suggested": "Conditional", "reason": "Split knowledge hinders only if key shares are on separately protected devices; one device may hold an assembled key."}
+{"control": "IA-3", "vector": "MWAV-28", "verdict": "over-credit", "target": "A", "suggested": "None", "reason": "Fault injection skips instructions without changing attested firmware or configuration; attestation is not shown to reveal it."}
+{"control": "IR-4", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-19(1)", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-2", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-2(3)", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3(8)", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PM-12", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PS-2", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PS-3", "vector": "MWAV-28", "verdict": "under-credit", "target": "A", "suggested": "Conditional", "reason": "Vetting prevents an insider adversary gaining unescorted access to devices (S1); preventive under the insider condition B states."}
+{"control": "RA-3", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-4", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-28(3)", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SC-49", "vector": "MWAV-28", "verdict": "over-credit", "target": "A", "suggested": "None", "reason": "SC-49 blocks host logical/DMA access, not physical extraction of RAM contents such as cold boot."}
+{"control": "SC-7(10)", "vector": "MWAV-28", "verdict": "under-credit", "target": "B", "suggested": "Conditional", "reason": "Bandwidth caps hinder taking weights over the network after key extraction, though not physical removal."}
+{"control": "SC-8(1)", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SI-4", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-10", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-5(2)", "vector": "MWAV-28", "verdict": "under-credit", "target": "A", "suggested": "Supporting", "reason": "Pre-acceptance assessment verifies tamper/isolation features work, enabling SR-9; Supporting."}
+{"control": "SR-9", "vector": "MWAV-28", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-9(1)", "vector": "MWAV-28", "verdict": "unclear", "target": "B", "suggested": "Direct", "reason": "Label fine, but B's quote concerns backdoor insertion during manufacturing, not resistance to physical breach; A's quote supports S2."}
+{"control": "AC-3(2)", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "IR-4", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-2", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-2(3)", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3(8)", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "RA-3", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-4", "vector": "MWAV-29", "verdict": "under-credit", "target": "B", "suggested": "Supporting", "reason": "Contracts require accelerator tamper protection and secure key storage, enabling protection of stolen hardware."}
+{"control": "SC-12", "vector": "MWAV-29", "verdict": "under-credit", "target": "B", "suggested": "Supporting", "reason": "Key management can keep keys away from stolen hardware; org-defined, so enabling."}
+{"control": "SC-28", "vector": "MWAV-29", "verdict": "over-credit", "target": "B", "suggested": "Conditional", "reason": "SC-28 confidentiality selection and covered information are org-defined; protection of weights at rest is conditional."}
+{"control": "SC-28(3)", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SI-4", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-9", "vector": "MWAV-29", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "AC-3(2)", "vector": "MWAV-30", "verdict": "ok", "target": "", "suggested": "Conditional", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "IR-4", "vector": "MWAV-30", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "PE-3", "vector": "MWAV-30", "verdict": "over-credit", "target": "B", "suggested": "Supporting", "reason": "Guards and entry devices do not materially hinder military force; at most alerting."}
+{"control": "PE-3(8)", "vector": "MWAV-30", "verdict": "over-credit", "target": "B", "suggested": "None", "reason": "Interlocking vestibule doors do not materially hinder armed soldiers; no meaningful contribution."}
+{"control": "RA-3", "vector": "MWAV-30", "verdict": "ok", "target": "", "suggested": "Supporting", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SA-4", "vector": "MWAV-30", "verdict": "under-credit", "target": "B", "suggested": "Supporting", "reason": "Contracts require accelerator tamper protection and key storage, enabling protection of seized hardware."}
+{"control": "SC-12", "vector": "MWAV-30", "verdict": "under-credit", "target": "B", "suggested": "Supporting", "reason": "Key management can keep keys away from seized systems; org-defined, so enabling."}
+{"control": "SC-28", "vector": "MWAV-30", "verdict": "over-credit", "target": "B", "suggested": "Conditional", "reason": "SC-28 confidentiality selection and covered information are org-defined; protection is conditional."}
+{"control": "SC-28(3)", "vector": "MWAV-30", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}
+{"control": "SR-9", "vector": "MWAV-30", "verdict": "ok", "target": "", "suggested": "Direct", "reason": "Labels defensible; evidence supports the named step."}

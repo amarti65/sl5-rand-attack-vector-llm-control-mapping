@@ -1,0 +1,1074 @@
+[
+ {
+  "id": "MWAV-10",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Gain significant influence over a security standard, vendor, or widely used technological infrastructure.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Intentionally introduce a flaw into a security-related algorithm or protocol, such as weakened key sizes or chosen parameters.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Get the flawed product adopted, e.g., by secretly owning a vendor and manipulating its devices.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the backdoor key or secret to break the weakened encryption or access control protecting the target.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Decrypt or access the protected model weights and exfiltrate them.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-19",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Obtain ordinary API query access to the target model.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Submit a large volume of queries, since each answer carries information about the weights.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Keep query volume and patterns below detection thresholds while collecting responses.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Infer the weights, or a useful portion such as embedding matrices, from the collected responses.",
+    "inferred": false
+   }
+  ]
+ },
+ {
+  "id": "MWAV-22",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Position measurement equipment near the target system, e.g., outside the room, or share resources with it.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Capture leaking emanations such as power draw, electromagnetic, optical, acoustic, or cache signals during key operations.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Analyze the captured signals to recover a decryption or authentication key.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the recovered key to decrypt the model weights or authenticate to access them.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Exfiltrate the decrypted weights through a conventional channel.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-27",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Identify the digital systems (cameras, alert systems, digital locks) that physical security depends on.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Find and exploit security vulnerabilities in those systems.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Use access to camera feeds to map security camera blind spots.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Forge or copy keys or keycards for digital locks.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Disable security cameras and enter the facility.",
+    "inferred": false
+   },
+   {
+    "sid": "S6",
+    "step": "Reach the systems holding the weights and copy them out.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-28",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Physically reach the protected device, such as an HSM, smartcard, or secure cryptoprocessor.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Breach physical protections using drilling, probing, acid dissolution, or IC decapsulation.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Induce faults via clock, voltage, or laser glitching to cause skipped instructions.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Extract secrets such as encryption keys, e.g., from frozen RAM via a cold boot attack.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use the extracted keys to decrypt and take the model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-29",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Assemble trained agents with a broad toolset for gaining access.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Break into the data facility housing the target systems.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Incapacitate security personnel by drugging or violence if necessary.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Take or access the systems holding the weights.",
+    "inferred": false,
+    "edited": "reworded by Claude, approved by A 23:03"
+   },
+   {
+    "sid": "S5",
+    "step": "Extract model weights or keys from the stolen hardware.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-30",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Commit military force, available to state actors or very large criminal organizations, against the facility.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Send armed soldiers to break into the data centers.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Neutralize on-site staff and guards.",
+    "inferred": false,
+    "edited": "reworded by Claude, approved by A 23:03"
+   },
+   {
+    "sid": "S4",
+    "step": "Overcome physical barriers and run complex operations inside the facility.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Copy or remove the model weights from the seized systems.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-01",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Probe target systems for known vulnerabilities using toolkits like Metasploit or Cobalt Strike.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Find a system left unpatched due to lax update policy or an unsupported product.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Exploit the already-patched vulnerability, e.g., on an employee's personal computer, to execute code.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the gained access to locate and exfiltrate model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-02",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Track known vulnerabilities that lack a patch or have only a partial patch.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Exploit them quickly in the window after disclosure, e.g., VPN-SSL flaws.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Alternatively, force use of an older protocol version and exploit its known vulnerability.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Gain access into the target's private network.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Move to systems holding the weights and exfiltrate them.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-03",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Acquire a zero-day by discovering it or buying it on a market.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Chain exploits, such as zero-click exploits, against the target platform.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Run malware on target devices without the users knowing they were targeted.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the access to reach and exfiltrate model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-04",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Mandate or surreptitiously obtain disclosure of unpatched zero-days to the state.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Accumulate a large stock of zero-days available for use.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Actively exploit those zero-days against the target.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use many zero-days to defeat monitoring systems and defense-in-depth layers.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Reach the weight storage and exfiltrate the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-05",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Research targets and tailor messages to the individual or organization.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Phish or SIM-swap employees to capture their credentials.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Use social engineering to overcome multifactor authentication.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the credentials to access internal systems, run code on new machines, and persist.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Locate and exfiltrate model weights using that access.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-06",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Obtain a password hash or access to a web or local login interface.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Build candidate lists from default passwords, leaked common passwords, and personal information.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Enumerate candidates efficiently, e.g., with rainbow tables when no salt is used.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Overcome multifactor authentication where it is in place.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Log in masquerading as a user with permissions.",
+    "inferred": false
+   },
+   {
+    "sid": "S6",
+    "step": "Use those permissions to access and exfiltrate the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-07",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Search public sources such as GitHub repositories, packages, and apps for exposed keys or passwords.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Alternatively, intercept credentials in transit via a person-in-the-middle position.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Alternatively, harvest credentials reused across accounts from breaches of other services.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the credentials, e.g., cloud admin access keys, to access organization systems.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Access and exfiltrate the model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-08",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Gain an initial foothold, e.g., on a poorly protected test server.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Extract further credentials, e.g., passwords from RAM with mimikatz or via a keylogger.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Use those credentials to access additional machines.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Target administrative break-glass credentials that grant access to all relevant encryption keys.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Decrypt and exfiltrate the model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-09",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Survey the access control system's cryptographic attack surface for its weakest link.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Exploit a flaw to decrypt secrets, forge credentials, or access resources without authorization.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Alternatively, compromise a credentials authority to generate illegitimate credentials or certificates.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Forge authentication tokens to access the target's resources.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Access and exfiltrate the model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-11",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Find code vulnerabilities in the access control system's software.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Exploit a privilege escalation vulnerability.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Modify the system to save the passwords or keys legitimate users log in with.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Alternatively, configure it to use no or weak security while appearing unchanged.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use captured keys or weakened controls to access and exfiltrate the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-12",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Intrude on an account tied to a certificate or signing authority, e.g., a reseller account.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Obtain a certificate authority private key or code-signing key material.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Issue bogus certificates or signed artifacts.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use them to intercept traffic or spread malware to the target.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use the resulting access to exfiltrate the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-13",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Look for misconfigured resources, such as databases accidentally left accessible.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Access resources left open without password protection.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Alternatively, use an access token that grants more permissions than intended.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Harvest secrets, keys, and passwords from the exposed data.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use the exposure or harvested secrets to obtain the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-14",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Locate additional copies of the weights, such as backups or research teams' local copies.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Alternatively, find accidentally retained files such as leftover training checkpoints.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Target the less-secured environment holding the copy, e.g., a nonproduction environment.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Alternatively, recover copies from improperly destroyed or lost storage devices.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Exfiltrate the copy of the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-15",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Systematically search for nonstandard authentication or access pathways.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Target paths such as password recovery, emergency access, or administrator access.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Exploit neglected legacy protocols, e.g., password spraying over IMAP or open Telnet ports.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Gain access through the neglected, less secure pathway.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use the access to obtain the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-16",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Identify a vulnerable component in the ML software or hardware stack.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Exploit it to execute code, e.g., on a model server.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Alternatively, induce model outputs that trigger code execution in unsanitized downstream systems.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Read private GPU memory that may contain model weights.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Exfiltrate the recovered weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-17",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Gain sufficient access to or influence over the ML supply chain.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Compromise a component: GPU hardware, data annotations, ML software stack elements, or the model.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "E.g., replace a framework dependency with a malicious package.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Let victims install it and extract sensitive data from infected systems.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use that foothold to exfiltrate model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-18",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Find a model that is able to execute code.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Craft prompt injections to manipulate the model's behavior.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Make the model generate code that accesses the application environment.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the execution or exposed secrets to reach and exfiltrate the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-20",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Obtain access to the model's inference API or public query interface.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Make repeated queries and collect the model's outputs.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Optionally collect richer signals such as explanation traces.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Train a new model on the outputs to mimic the original.",
+    "inferred": false
+   }
+  ]
+ },
+ {
+  "id": "MWAV-21",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Reach the air-gapped computer, e.g., by infecting a USB stick from an internet-connected device.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Alternatively, manipulate insiders into creating a network link to the isolated system.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Get code to run, by tricking a user or exploiting an auto-executing vulnerability.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Exfiltrate data via USB drives or covert channels.",
+    "inferred": false
+   }
+  ]
+ },
+ {
+  "id": "MWAV-23",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Plant microphones, cameras, or other devices, or send people to listen.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Tap wires such as ethernet cables or backbone links to access communicated data.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Collect continuously, capturing weights in transit or passwords and keys.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use captured passwords or keys to breach defense systems.",
+    "inferred": false
+   }
+  ]
+ },
+ {
+  "id": "MWAV-24",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Gain entry by social engineering, break-in, or impersonating someone with justification to enter.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Alternatively, obtain authorized access via maintenance, cleaning, or support services.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Connect a device, e.g., plug in a USB device or install keyloggers.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Alternatively, recover unwiped storage devices from waste disposal.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use the access or captured data to obtain the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-26",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Target organization devices outside the secured premises, e.g., homes, hotels, airports.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Gain physical access: steal a laptop or connect something to it.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Install cameras in the hotel room or home to capture the password.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Copy the encrypted drive and decrypt it, or copy RAM.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use recovered data or credentials to obtain the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-31",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Compromise a supplier of equipment, software, or services the organization uses.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Obtain supplier keys enabling forged authentication tokens.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Use the compromised equipment or service to penetrate the organization's network.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Take over accounts remotely through the compromised platform.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Access and exfiltrate the model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-32",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Publish malicious packages, e.g., via typosquatting, or plant a backdoor in an open-source project.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Get the malicious code added as a dependency of a widely used package.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Wait for the organization to incorporate it into its codebase.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Have the code harvest keys from systems running it.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Use harvested keys or execution to exfiltrate the weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-33",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Identify a vendor with access to the organization's sensitive data or systems.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Compromise the vendor, even on a completely separate network.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Steal a credential from the vendor or subcontractor.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use it to gain access to the organization.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Access and exfiltrate the model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-34",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Identify persuadable insiders, e.g., disgruntled or ideological employees.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Nurture and encourage their agenda or ideology.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Pay or persuade them, possibly making the task seem legitimate.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Have them take actions on the adversary's behalf.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Insider copies out model weights or keys.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-35",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Find leverage over the target, including via friends and family.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Optionally create leverage by inducing a small illegitimate action, e.g., copying a file.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Threaten exposure or harm unless they continue to cooperate.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Coerced insider copies out model weights or keys.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-36",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Employ and train people before they join the target organization.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Help them become strong candidates for sensitive roles.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Make limited per-company adjustments to fit the target's hiring criteria.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Get hired and secure reliable, extensive access.",
+    "inferred": false
+   },
+   {
+    "sid": "S5",
+    "step": "Send confidential materials to the adversary.",
+    "inferred": false
+   }
+  ]
+ },
+ {
+  "id": "MWAV-37",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Build financial or legal leverage via seemingly innocent investments or grants.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Promote a collaboration that gives a partner legitimate access.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Use the leverage to force the organization into giving access.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the access to obtain the model weights.",
+    "inferred": true
+   }
+  ]
+ },
+ {
+  "id": "MWAV-38",
+  "steps": [
+   {
+    "sid": "S1",
+    "step": "Secure the cooperation of some or all executive leaders.",
+    "inferred": false
+   },
+   {
+    "sid": "S2",
+    "step": "Pay the organization to provide covert access to sensitive materials.",
+    "inferred": false
+   },
+   {
+    "sid": "S3",
+    "step": "Alternatively, obtain legal authorization, e.g., court authorization, for access.",
+    "inferred": false
+   },
+   {
+    "sid": "S4",
+    "step": "Use the approved access to copy the model weights.",
+    "inferred": true
+   }
+  ]
+ }
+]

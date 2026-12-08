@@ -1,0 +1,212 @@
+[
+ {
+  "n": 1,
+  "label": "Direct",
+  "confidence": "High",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 2,
+  "label": null,
+  "confidence": null,
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 3,
+  "label": "Conditional",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 4,
+  "label": "None",
+  "confidence": "High",
+  "step": null,
+  "notes": "The attack vector and its steps are unrelated to the control text"
+ },
+ {
+  "n": 5,
+  "label": "Insufficient",
+  "confidence": "High",
+  "step": null,
+  "notes": "Standard physical access is not built for military combat"
+ },
+ {
+  "n": 6,
+  "label": "Supporting",
+  "confidence": "Medium",
+  "step": null,
+  "notes": "It can help prevent data loss through proper data-at-rest protection; however, it is not an adequate measure against break-ins"
+ },
+ {
+  "n": 7,
+  "label": "Supporting",
+  "confidence": "Medium",
+  "step": null,
+  "notes": "Could prevent in the event someone breaks in a faster wipe sequence to protect itself"
+ },
+ {
+  "n": 8,
+  "label": "Supporting",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 9,
+  "label": "Direct",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 10,
+  "label": "Direct",
+  "confidence": "High",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 11,
+  "label": "Direct",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 12,
+  "label": "Direct",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 13,
+  "label": "Insufficient",
+  "confidence": "High",
+  "step": null,
+  "notes": "Diverse components could make an attack harder by requiring more expertise, but this doesn't address a dedicated attacker at SL5"
+ },
+ {
+  "n": 14,
+  "label": "Direct",
+  "confidence": "High",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 15,
+  "label": "Direct",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 16,
+  "label": "Insufficient",
+  "confidence": "Low",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 17,
+  "label": "Conditional",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 18,
+  "label": "Supporting",
+  "confidence": "High",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 19,
+  "label": "Direct",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 20,
+  "label": "None",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 21,
+  "label": "Supporting",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 22,
+  "label": "Direct",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 23,
+  "label": "Insufficient",
+  "confidence": "High",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 24,
+  "label": "Direct",
+  "confidence": "High",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 25,
+  "label": "Insufficient",
+  "confidence": "Low",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 26,
+  "label": "Direct",
+  "confidence": "High",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 27,
+  "label": "None",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 28,
+  "label": "Conditional",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 29,
+  "label": "Direct",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ },
+ {
+  "n": 30,
+  "label": "Insufficient",
+  "confidence": "Medium",
+  "step": null,
+  "notes": null
+ }
+]

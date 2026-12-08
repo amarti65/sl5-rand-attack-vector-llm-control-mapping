@@ -1,0 +1,502 @@
+[
+ {
+  "control": "SA-4",
+  "vector": "MWAV-31",
+  "rand_positive": true
+ },
+ {
+  "control": "SR-3",
+  "vector": "MWAV-17",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-7(9)",
+  "vector": "MWAV-33",
+  "rand_positive": false
+ },
+ {
+  "control": "SI-7",
+  "vector": "MWAV-38",
+  "rand_positive": true
+ },
+ {
+  "control": "AC-2(13)",
+  "vector": "MWAV-01",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-11",
+  "vector": "MWAV-26",
+  "rand_positive": false
+ },
+ {
+  "control": "PM-12",
+  "vector": "MWAV-02",
+  "rand_positive": false
+ },
+ {
+  "control": "CM-7(5)",
+  "vector": "MWAV-21",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-10",
+  "vector": "MWAV-35",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-5",
+  "vector": "MWAV-32",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-13",
+  "vector": "MWAV-20",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-32",
+  "vector": "MWAV-05",
+  "rand_positive": false
+ },
+ {
+  "control": "SI-4",
+  "vector": "MWAV-06",
+  "rand_positive": true
+ },
+ {
+  "control": "SR-3",
+  "vector": "MWAV-07",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-8(1)",
+  "vector": "MWAV-26",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-7",
+  "vector": "MWAV-04",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-7",
+  "vector": "MWAV-15",
+  "rand_positive": false
+ },
+ {
+  "control": "PS-3",
+  "vector": "MWAV-35",
+  "rand_positive": true
+ },
+ {
+  "control": "CM-7(5)",
+  "vector": "MWAV-17",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-3",
+  "vector": "MWAV-01",
+  "rand_positive": true
+ },
+ {
+  "control": "RA-3",
+  "vector": "MWAV-33",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-4",
+  "vector": "MWAV-02",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-3",
+  "vector": "MWAV-33",
+  "rand_positive": false
+ },
+ {
+  "control": "SA-11",
+  "vector": "MWAV-33",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-7(9)",
+  "vector": "MWAV-23",
+  "rand_positive": true
+ },
+ {
+  "control": "AC-2(13)",
+  "vector": "MWAV-26",
+  "rand_positive": true
+ },
+ {
+  "control": "PE-2",
+  "vector": "MWAV-32",
+  "rand_positive": false
+ },
+ {
+  "control": "PS-2",
+  "vector": "MWAV-16",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-11",
+  "vector": "MWAV-33",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-3",
+  "vector": "MWAV-26",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-7(9)",
+  "vector": "MWAV-38",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-8",
+  "vector": "MWAV-35",
+  "rand_positive": true
+ },
+ {
+  "control": "AC-2(13)",
+  "vector": "MWAV-33",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-8(1)",
+  "vector": "MWAV-11",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-28",
+  "vector": "MWAV-33",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-4",
+  "vector": "MWAV-21",
+  "rand_positive": true
+ },
+ {
+  "control": "PS-2",
+  "vector": "MWAV-03",
+  "rand_positive": false
+ },
+ {
+  "control": "SI-7",
+  "vector": "MWAV-24",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-12",
+  "vector": "MWAV-08",
+  "rand_positive": true
+ },
+ {
+  "control": "PE-2",
+  "vector": "MWAV-07",
+  "rand_positive": false
+ },
+ {
+  "control": "AC-3",
+  "vector": "MWAV-02",
+  "rand_positive": false
+ },
+ {
+  "control": "PE-2",
+  "vector": "MWAV-26",
+  "rand_positive": false
+ },
+ {
+  "control": "IA-3",
+  "vector": "MWAV-21",
+  "rand_positive": true
+ },
+ {
+  "control": "CM-7",
+  "vector": "MWAV-35",
+  "rand_positive": true
+ },
+ {
+  "control": "PS-2",
+  "vector": "MWAV-38",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-28",
+  "vector": "MWAV-16",
+  "rand_positive": true
+ },
+ {
+  "control": "PE-2",
+  "vector": "MWAV-09",
+  "rand_positive": false
+ },
+ {
+  "control": "PS-6",
+  "vector": "MWAV-05",
+  "rand_positive": false
+ },
+ {
+  "control": "PE-2",
+  "vector": "MWAV-03",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-11",
+  "vector": "MWAV-38",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-5",
+  "vector": "MWAV-16",
+  "rand_positive": false
+ },
+ {
+  "control": "SI-7",
+  "vector": "MWAV-03",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-3",
+  "vector": "MWAV-23",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-8(1)",
+  "vector": "MWAV-36",
+  "rand_positive": true
+ },
+ {
+  "control": "RA-3",
+  "vector": "MWAV-32",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-13",
+  "vector": "MWAV-32",
+  "rand_positive": true
+ },
+ {
+  "control": "SR-5",
+  "vector": "MWAV-15",
+  "rand_positive": false
+ },
+ {
+  "control": "IR-4",
+  "vector": "MWAV-05",
+  "rand_positive": false
+ },
+ {
+  "control": "AC-2(13)",
+  "vector": "MWAV-15",
+  "rand_positive": true
+ },
+ {
+  "control": "CM-7",
+  "vector": "MWAV-17",
+  "rand_positive": true
+ },
+ {
+  "control": "CM-7(5)",
+  "vector": "MWAV-18",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-10",
+  "vector": "MWAV-37",
+  "rand_positive": false
+ },
+ {
+  "control": "PE-3",
+  "vector": "MWAV-20",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-5",
+  "vector": "MWAV-14",
+  "rand_positive": false
+ },
+ {
+  "control": "IR-4",
+  "vector": "MWAV-31",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-12",
+  "vector": "MWAV-18",
+  "rand_positive": false
+ },
+ {
+  "control": "CM-7(5)",
+  "vector": "MWAV-14",
+  "rand_positive": false
+ },
+ {
+  "control": "AC-3",
+  "vector": "MWAV-16",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-8(1)",
+  "vector": "MWAV-12",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-8",
+  "vector": "MWAV-06",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-13",
+  "vector": "MWAV-02",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-32",
+  "vector": "MWAV-32",
+  "rand_positive": true
+ },
+ {
+  "control": "PE-2",
+  "vector": "MWAV-20",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-8(1)",
+  "vector": "MWAV-17",
+  "rand_positive": false
+ },
+ {
+  "control": "SA-11",
+  "vector": "MWAV-06",
+  "rand_positive": true
+ },
+ {
+  "control": "AC-2",
+  "vector": "MWAV-24",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-8",
+  "vector": "MWAV-36",
+  "rand_positive": true
+ },
+ {
+  "control": "CM-7",
+  "vector": "MWAV-05",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-10",
+  "vector": "MWAV-13",
+  "rand_positive": false
+ },
+ {
+  "control": "PS-6",
+  "vector": "MWAV-17",
+  "rand_positive": false
+ },
+ {
+  "control": "PE-3",
+  "vector": "MWAV-16",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-15",
+  "vector": "MWAV-32",
+  "rand_positive": false
+ },
+ {
+  "control": "SR-10",
+  "vector": "MWAV-34",
+  "rand_positive": false
+ },
+ {
+  "control": "RA-3",
+  "vector": "MWAV-37",
+  "rand_positive": false
+ },
+ {
+  "control": "AC-3",
+  "vector": "MWAV-23",
+  "rand_positive": false
+ },
+ {
+  "control": "AC-2",
+  "vector": "MWAV-05",
+  "rand_positive": true
+ },
+ {
+  "control": "PS-2",
+  "vector": "MWAV-34",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-8(1)",
+  "vector": "MWAV-01",
+  "rand_positive": true
+ },
+ {
+  "control": "SI-7(9)",
+  "vector": "MWAV-11",
+  "rand_positive": true
+ },
+ {
+  "control": "SA-11",
+  "vector": "MWAV-09",
+  "rand_positive": true
+ },
+ {
+  "control": "SR-11",
+  "vector": "MWAV-36",
+  "rand_positive": false
+ },
+ {
+  "control": "SA-4",
+  "vector": "MWAV-03",
+  "rand_positive": true
+ },
+ {
+  "control": "SC-12",
+  "vector": "MWAV-12",
+  "rand_positive": true
+ },
+ {
+  "control": "IA-3",
+  "vector": "MWAV-32",
+  "rand_positive": false
+ },
+ {
+  "control": "SC-8(1)",
+  "vector": "MWAV-02",
+  "rand_positive": true
+ },
+ {
+  "control": "PM-12",
+  "vector": "MWAV-23",
+  "rand_positive": true
+ },
+ {
+  "control": "SR-3",
+  "vector": "MWAV-03",
+  "rand_positive": false
+ },
+ {
+  "control": "PS-3",
+  "vector": "MWAV-34",
+  "rand_positive": true
+ },
+ {
+  "control": "SA-11",
+  "vector": "MWAV-35",
+  "rand_positive": false
+ },
+ {
+  "control": "PS-6",
+  "vector": "MWAV-02",
+  "rand_positive": false
+ }
+]

@@ -1,0 +1,302 @@
+[
+ {
+  "n": 1,
+  "control": "SR-9",
+  "control_title": "Tamper Resistance and Detection",
+  "statement": "Implement a tamper protection program for the system, system component, or system service.",
+  "sl5_guidance": "AI accelerators within Weight Enclaves implement comprehensive tamper protection. Sensitive data must exist unencrypted during computation, making the compute cores attractive targets for physical attack. Tamper protection extends to all contexts where confidential data exists in plaintext\u2014not just the root-of-trust components.\n\nSpecific mechanisms are determined based on threat model and risk assessment. Detection mechanisms identify tampering attempts; response mechanisms may include zeroization of sensitive data.",
+  "vector": "MWAV-10",
+  "vector_name": "Intentional backdoors in algorithms, protocols, or products",
+  "steps": "S1: Gain significant influence over a security standard, vendor, or widely used technological infrastructure. | S2: Intentionally introduce a flaw into a security-related algorithm or protocol, such as weakened key sizes or chosen parameters. | S3: Get the flawed product adopted, e.g., by secretly owning a vendor and manipulating its devices. | S4: Use the backdoor key or secret to break the weakened encryption or access control protecting the target. | S5: Decrypt or access the protected model weights and exfiltrate them."
+ },
+ {
+  "n": 2,
+  "control": "AC-3(2)",
+  "control_title": "Dual Authorization",
+  "statement": "Enforce dual authorization for [Assignment: organization-defined privileged commands and/or other actions].",
+  "sl5_guidance": "Organizations define privileged commands and actions requiring dual authorization based on their operational context, with emphasis on operations involving covered models or cryptographic keys protecting them. Dual authorization reduces single-actor compromise risk, which is particularly important given the limitations of private-sector vetting against sophisticated adversaries. At least one person with the most sensitive designation (PS-2) must take part in dual authorization for weight operations.\n\nTechnical enforcement through cryptographic split-knowledge mechanisms or multi-party authorization workflows.",
+  "vector": "MWAV-22",
+  "vector_name": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)",
+  "steps": "S1: Position measurement equipment near the target system, e.g., outside the room, or share resources with it. | S2: Capture leaking emanations such as power draw, electromagnetic, optical, acoustic, or cache signals during key operations. | S3: Analyze the captured signals to recover a decryption or authentication key. | S4: Use the recovered key to decrypt the model weights or authenticate to access them. | S5: Exfiltrate the decrypted weights through a conventional channel."
+ },
+ {
+  "n": 3,
+  "control": "SC-7(10)",
+  "control_title": "Prevent Exfiltration",
+  "statement": "(a) Prevent the exfiltration of information; and\n  (b) Conduct exfiltration tests [Assignment: organization-defined frequency].",
+  "sl5_guidance": "Organizations prevent exfiltration of covered models through physical bandwidth limitation on outbound flows from Weight Enclaves. Hardware-enforced rate limiting provides deterministic throughput caps that prevent weight exfiltration, even if attempts go undetected. This assumes covered models are substantially larger than required outputs crossing the boundary; if this assumption does not hold, alternative controls are required. Limits are calibrated based on model size and organizational threat model to make weight exfiltration infeasible within acceptable time scales.\n\nBoundary bandwidth may be preserved through multiple strategies: placing systems requiring high data volumes within the Weight Enclave per SC-7(21) to avoid boundary bandwidth consumption entirely, or minimizing outbound data volume by processing outputs within the Weight Enclave before transfer. Examples include stripping thinking tokens from inference responses, aggregating results, extracting only necessary information, or exfiltrating high-level experiment plans to be implemented by less capable models running in the broader SL5 Network.\n\nOrganizations implement additional exfiltration prevention mechanisms, such as bandwidth accounting and monitoring, detection and response capabilities per SI-4 and IR-4, monitoring for steganography, and traffic profile analysis. Physical bandwidth limitation serves as the hard cap that bounds exfiltration risk even if other mechanisms are bypassed or detection fails.",
+  "vector": "MWAV-28",
+  "vector_name": "Penetration of physical hardware security",
+  "steps": "S1: Physically reach the protected device, such as an HSM, smartcard, or secure cryptoprocessor. | S2: Breach physical protections using drilling, probing, acid dissolution, or IC decapsulation. | S3: Induce faults via clock, voltage, or laser glitching to cause skipped instructions. | S4: Extract secrets such as encryption keys, e.g., from frozen RAM via a cold boot attack. | S5: Use the extracted keys to decrypt and take the model weights."
+ },
+ {
+  "n": 4,
+  "control": "AC-2(13)",
+  "control_title": "Disable Accounts for High-risk Individuals",
+  "statement": "Disable accounts of individuals within [Assignment: organization-defined time period] of discovery of [Assignment: organization-defined significant risks].",
+  "sl5_guidance": "",
+  "vector": "MWAV-19",
+  "vector_name": "Model extraction",
+  "steps": "S1: Obtain ordinary API query access to the target model. | S2: Submit a large volume of queries, since each answer carries information about the weights. | S3: Keep query volume and patterns below detection thresholds while collecting responses. | S4: Infer the weights, or a useful portion such as embedding matrices, from the collected responses."
+ },
+ {
+  "n": 5,
+  "control": "PE-3",
+  "control_title": "Physical Access Control",
+  "statement": "a. Enforce physical access authorizations at [Assignment: organization-defined entry and exit points] by:\n    1. Verifying individual access authorizations before granting access to the facility; and\n    2. Controlling ingress and egress to the facility using [Selection: [Assignment: organization-defined systems or devices] ; guards];\n  b. Maintain physical access audit logs for [Assignment: organization-defined entry or exit points];\n  c. Control access to areas within the facility designated as publicly accessible by implementing the following controls: [Assignment: organization-defined physical access controls];\n  d. Escort visitors and control visitor activity [Assignment: organization-defined circumstances];\n  e. Secure keys, combinations, and other physical access devices;\n  f. Inventory [Assignment: organization-defined physical access devices] every [Assignment: organization-defined frequency] ; and\n  g. Change combinations and keys [Assignment: organization-defined organization-defined frequency] and/or when keys are lost, combinations are compromised, or when individuals possessing the keys or combinations are transferred or terminated.",
+  "sl5_guidance": "",
+  "vector": "MWAV-30",
+  "vector_name": "Military takeover",
+  "steps": "S1: Commit military force, available to state actors or very large criminal organizations, against the facility. | S2: Send armed soldiers to break into the data centers. | S3: Neutralize on-site staff and guards. | S4: Overcome physical barriers and run complex operations inside the facility. | S5: Copy or remove the model weights from the seized systems."
+ },
+ {
+  "n": 6,
+  "control": "SC-28",
+  "control_title": "Protection of Information at Rest",
+  "statement": "Protect the [Selection: confidentiality; integrity] of the following information at rest: [Assignment: organization-defined information at rest].",
+  "sl5_guidance": "",
+  "vector": "MWAV-29",
+  "vector_name": "Armed break-in",
+  "steps": "S1: Assemble trained agents with a broad toolset for gaining access. | S2: Break into the data facility housing the target systems. | S3: Incapacitate security personnel by drugging or violence if necessary. | S4: Take or access the systems holding the weights. | S5: Extract model weights or keys from the stolen hardware."
+ },
+ {
+  "n": 7,
+  "control": "SC-32",
+  "control_title": "System Partitioning",
+  "statement": "Partition the system into [Assignment: organization-defined system components] residing in separate [Selection: physical; logical] domains or environments based on [Assignment: organization-defined circumstances for the physical or logical separation of components].",
+  "sl5_guidance": "Weight Enclaves constitute separate physical and logical domains within the SL5 Network. This partitioning protects covered models from unauthorized access by other SL5 Network components while enabling interactions through managed interfaces per SC-7(21). Separation is enforced through network segmentation, access controls, and physical isolation.",
+  "vector": "MWAV-30",
+  "vector_name": "Military takeover",
+  "steps": "S1: Commit military force, available to state actors or very large criminal organizations, against the facility. | S2: Send armed soldiers to break into the data centers. | S3: Neutralize on-site staff and guards. | S4: Overcome physical barriers and run complex operations inside the facility. | S5: Copy or remove the model weights from the seized systems."
+ },
+ {
+  "n": 8,
+  "control": "SR-9",
+  "control_title": "Tamper Resistance and Detection",
+  "statement": "Implement a tamper protection program for the system, system component, or system service.",
+  "sl5_guidance": "AI accelerators within Weight Enclaves implement comprehensive tamper protection. Sensitive data must exist unencrypted during computation, making the compute cores attractive targets for physical attack. Tamper protection extends to all contexts where confidential data exists in plaintext\u2014not just the root-of-trust components.\n\nSpecific mechanisms are determined based on threat model and risk assessment. Detection mechanisms identify tampering attempts; response mechanisms may include zeroization of sensitive data.",
+  "vector": "MWAV-30",
+  "vector_name": "Military takeover",
+  "steps": "S1: Commit military force, available to state actors or very large criminal organizations, against the facility. | S2: Send armed soldiers to break into the data centers. | S3: Neutralize on-site staff and guards. | S4: Overcome physical barriers and run complex operations inside the facility. | S5: Copy or remove the model weights from the seized systems."
+ },
+ {
+  "n": 9,
+  "control": "SI-3",
+  "control_title": "Malicious Code Protection",
+  "statement": "a. Implement [Selection: signature-based; non-signature-based] malicious code protection mechanisms at system entry and exit points to detect and eradicate malicious code;\n  b. Automatically update malicious code protection mechanisms as new releases are available in accordance with organizational configuration management policy and procedures;\n  c. Configure malicious code protection mechanisms to:\n    1. Perform periodic scans of the system [Assignment: organization-defined frequency] and real-time scans of files from external sources at [Selection: endpoint; network entry and exit points] as the files are downloaded, opened, or executed in accordance with organizational policy; and\n    2. [Selection: block malicious code; quarantine malicious code; take [Assignment: organization-defined action] ] ; and send alert to [Assignment: organization-defined personnel or roles] in response to malicious code detection; and\n  d. Address the receipt of false positives during malicious code detection and eradication and the resulting potential impact on the availability of the system.",
+  "sl5_guidance": "Adversarial content in AI model inputs (poisoned training data, jailbreak attempts, adversarial examples) is treated as malicious code. Standard malicious code protection mechanisms apply, including automated detection updates, alerting, and false positive handling.",
+  "vector": "MWAV-27",
+  "vector_name": "Evasion of physical access control systems",
+  "steps": "S1: Identify the digital systems (cameras, alert systems, digital locks) that physical security depends on. | S2: Find and exploit security vulnerabilities in those systems. | S3: Use access to camera feeds to map security camera blind spots. | S4: Forge or copy keys or keycards for digital locks. | S5: Disable security cameras and enter the facility. | S6: Reach the systems holding the weights and copy them out."
+ },
+ {
+  "n": 10,
+  "control": "SI-7",
+  "control_title": "Software, Firmware, and Information Integrity",
+  "statement": "a. Employ integrity verification tools to detect unauthorized changes to the following software, firmware, and information: [Assignment: organization-defined organization-defined software, firmware, and information] ; and\n  b. Take the following actions when unauthorized changes to the software, firmware, and information are detected: [Assignment: organization-defined organization-defined actions].",
+  "sl5_guidance": "",
+  "vector": "MWAV-27",
+  "vector_name": "Evasion of physical access control systems",
+  "steps": "S1: Identify the digital systems (cameras, alert systems, digital locks) that physical security depends on. | S2: Find and exploit security vulnerabilities in those systems. | S3: Use access to camera feeds to map security camera blind spots. | S4: Forge or copy keys or keycards for digital locks. | S5: Disable security cameras and enter the facility. | S6: Reach the systems holding the weights and copy them out."
+ },
+ {
+  "n": 11,
+  "control": "SR-3(1)",
+  "control_title": "Diverse Supply Base",
+  "statement": "Employ a diverse set of sources for the following system components and services: [Assignment: organization-defined organization-defined system components and services].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for diversifying the supply base to eliminate single points of failure, particularly for critical components where feasible. Where market constraints limit supplier diversity, apply compensating supply chain risk mitigations.",
+  "vector": "MWAV-30",
+  "vector_name": "Military takeover",
+  "steps": "S1: Commit military force, available to state actors or very large criminal organizations, against the facility. | S2: Send armed soldiers to break into the data centers. | S3: Neutralize on-site staff and guards. | S4: Overcome physical barriers and run complex operations inside the facility. | S5: Copy or remove the model weights from the seized systems."
+ },
+ {
+  "n": 12,
+  "control": "SC-8(1)",
+  "control_title": "Cryptographic Protection",
+  "statement": "Implement cryptographic mechanisms to [Prevent unauthorized disclosure; detect changes] during transmission.",
+  "sl5_guidance": "Accelerator Interconnect Encryption: AI accelerators within Weight Enclaves cryptographically protect all data transmitted over chip-to-chip interconnects (e.g., NVLink, UALink, custom fabrics). Hardware-level encryption prevents interception from physical interconnects during distributed operation.\n\nInterconnect encryption protects data between accelerators; end-to-end encryption (where data arrives encrypted from origin and is re-encrypted before host-accessible export) protects data from host access at trust boundary crossings. Both are required. The accelerator must revoke host memory access before decrypting incoming data and complete encryption before restoring host access.\n\nInter-Facility Encryption: The organization implements cryptographic protection for all inter-facility network traffic within the SL5 Network using inline network encryptors deployed at facility boundaries. Inline network encryptors must implement post-quantum (quantum-resistant) cryptographic algorithms. The organization selects specific algorithms and parameters in accordance with current guidance from a recognized national cryptographic authority (e.g., NIST post-quantum cryptography standards or the NSA CNSA 2.0 suite [25], [26]); this standard does not mandate a specific algorithm. Whether or not FIPS-validated, each inline network encryptor must implement protections equivalent to the non-algorithm requirements of FIPS 140-3 Security Level 3 [28], including tamper-resistant and tamper-evident physical protection, identity-based operator authentication, self-tests, and secure management and zeroization of sensitive security parameters. Key management procedures must securely provision, synchronize where applicable, rotate, recover, revoke, and zeroize keys across corresponding endpoints; plaintext secret or private key entry or output requires a trusted channel and split knowledge. The organization deploys at least two inline network encryptors from different suppliers in series at each inter-facility connection per SC-29.",
+  "vector": "MWAV-22",
+  "vector_name": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)",
+  "steps": "S1: Position measurement equipment near the target system, e.g., outside the room, or share resources with it. | S2: Capture leaking emanations such as power draw, electromagnetic, optical, acoustic, or cache signals during key operations. | S3: Analyze the captured signals to recover a decryption or authentication key. | S4: Use the recovered key to decrypt the model weights or authenticate to access them. | S5: Exfiltrate the decrypted weights through a conventional channel."
+ },
+ {
+  "n": 13,
+  "control": "SR-3(1)",
+  "control_title": "Diverse Supply Base",
+  "statement": "Employ a diverse set of sources for the following system components and services: [Assignment: organization-defined organization-defined system components and services].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for diversifying the supply base to eliminate single points of failure, particularly for critical components where feasible. Where market constraints limit supplier diversity, apply compensating supply chain risk mitigations.",
+  "vector": "MWAV-29",
+  "vector_name": "Armed break-in",
+  "steps": "S1: Assemble trained agents with a broad toolset for gaining access. | S2: Break into the data facility housing the target systems. | S3: Incapacitate security personnel by drugging or violence if necessary. | S4: Take or access the systems holding the weights. | S5: Extract model weights or keys from the stolen hardware."
+ },
+ {
+  "n": 14,
+  "control": "PE-19",
+  "control_title": "Information Leakage",
+  "statement": "Protect the system from information leakage due to electromagnetic signals emanations.",
+  "sl5_guidance": "",
+  "vector": "MWAV-22",
+  "vector_name": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)",
+  "steps": "S1: Position measurement equipment near the target system, e.g., outside the room, or share resources with it. | S2: Capture leaking emanations such as power draw, electromagnetic, optical, acoustic, or cache signals during key operations. | S3: Analyze the captured signals to recover a decryption or authentication key. | S4: Use the recovered key to decrypt the model weights or authenticate to access them. | S5: Exfiltrate the decrypted weights through a conventional channel."
+ },
+ {
+  "n": 15,
+  "control": "SC-8",
+  "control_title": "Transmission Confidentiality and Integrity",
+  "statement": "Protect the [Selection: confidentiality; integrity] of transmitted information.",
+  "sl5_guidance": "",
+  "vector": "MWAV-22",
+  "vector_name": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)",
+  "steps": "S1: Position measurement equipment near the target system, e.g., outside the room, or share resources with it. | S2: Capture leaking emanations such as power draw, electromagnetic, optical, acoustic, or cache signals during key operations. | S3: Analyze the captured signals to recover a decryption or authentication key. | S4: Use the recovered key to decrypt the model weights or authenticate to access them. | S5: Exfiltrate the decrypted weights through a conventional channel."
+ },
+ {
+  "n": 16,
+  "control": "PE-2",
+  "control_title": "Physical Access Authorizations",
+  "statement": "a. Develop, approve, and maintain a list of individuals with authorized access to the facility where the system resides;\n  b. Issue authorization credentials for facility access;\n  c. Review the access list detailing authorized facility access by individuals [Assignment: organization-defined frequency] ; and\n  d. Remove individuals from the facility access list when access is no longer required.",
+  "sl5_guidance": "",
+  "vector": "MWAV-22",
+  "vector_name": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)",
+  "steps": "S1: Position measurement equipment near the target system, e.g., outside the room, or share resources with it. | S2: Capture leaking emanations such as power draw, electromagnetic, optical, acoustic, or cache signals during key operations. | S3: Analyze the captured signals to recover a decryption or authentication key. | S4: Use the recovered key to decrypt the model weights or authenticate to access them. | S5: Exfiltrate the decrypted weights through a conventional channel."
+ },
+ {
+  "n": 17,
+  "control": "SR-10",
+  "control_title": "Inspection of Systems or Components",
+  "statement": "Inspect the following systems or system components [Selection: at random; at [Assignment: organization-defined frequency] ; upon [Assignment: organization-defined indications of need for inspection] ] to detect tampering: [Assignment: organization-defined systems or system components].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for physical inspection of critical hardware components prior to initial use and periodically thereafter, using techniques such as radiographic examination, material analysis, and electrical testing.",
+  "vector": "MWAV-30",
+  "vector_name": "Military takeover",
+  "steps": "S1: Commit military force, available to state actors or very large criminal organizations, against the facility. | S2: Send armed soldiers to break into the data centers. | S3: Neutralize on-site staff and guards. | S4: Overcome physical barriers and run complex operations inside the facility. | S5: Copy or remove the model weights from the seized systems."
+ },
+ {
+  "n": 18,
+  "control": "SC-28",
+  "control_title": "Protection of Information at Rest",
+  "statement": "Protect the [Selection: confidentiality; integrity] of the following information at rest: [Assignment: organization-defined information at rest].",
+  "sl5_guidance": "",
+  "vector": "MWAV-30",
+  "vector_name": "Military takeover",
+  "steps": "S1: Commit military force, available to state actors or very large criminal organizations, against the facility. | S2: Send armed soldiers to break into the data centers. | S3: Neutralize on-site staff and guards. | S4: Overcome physical barriers and run complex operations inside the facility. | S5: Copy or remove the model weights from the seized systems."
+ },
+ {
+  "n": 19,
+  "control": "SR-5(2)",
+  "control_title": "Assessments Prior to Selection, Acceptance, Modification, or Update",
+  "statement": "Assess the system, system component, or system service prior to selection, acceptance, modification, or update.",
+  "sl5_guidance": "Organizations assess a sample of AI accelerators before acceptance to verify that hardware security features function as specified: that memory isolation prevents host access, attestation produces valid cryptographic proofs, and firmware verification rejects unsigned code.",
+  "vector": "MWAV-10",
+  "vector_name": "Intentional backdoors in algorithms, protocols, or products",
+  "steps": "S1: Gain significant influence over a security standard, vendor, or widely used technological infrastructure. | S2: Intentionally introduce a flaw into a security-related algorithm or protocol, such as weakened key sizes or chosen parameters. | S3: Get the flawed product adopted, e.g., by secretly owning a vendor and manipulating its devices. | S4: Use the backdoor key or secret to break the weakened encryption or access control protecting the target. | S5: Decrypt or access the protected model weights and exfiltrate them."
+ },
+ {
+  "n": 20,
+  "control": "PS-3",
+  "control_title": "Personnel Screening",
+  "statement": "a. Screen individuals prior to authorizing access to the system; and\n  b. Rescreen individuals in accordance with [Assignment: organization-defined organization-defined conditions requiring rescreening and, where rescreening is so indicated, the frequency of rescreening].",
+  "sl5_guidance": "Personnel with unescorted access to Weight Enclaves must be vetted in proportion to that access. Vetting for the most sensitive positions is an active area of research, and Security Level 5 is developing two paths to meet it [21].\n\nThe first is a formal government partnership that relies on existing government investigation and adjudication authorities. This provides the strongest assurance but requires government participation and may depend on new legal authority.\n\nThe second is the Sensitivity Levels (SenL) Framework, an industry-adapted vetting model that labs can deploy without government participation, though it would benefit greatly from government information-sharing. SenL classifies personnel into levels (SenL-1 through SenL-5) by the sensitivity of the access they hold.\n\nProvisional access during vetting requires compensating controls.",
+  "vector": "MWAV-28",
+  "vector_name": "Penetration of physical hardware security",
+  "steps": "S1: Physically reach the protected device, such as an HSM, smartcard, or secure cryptoprocessor. | S2: Breach physical protections using drilling, probing, acid dissolution, or IC decapsulation. | S3: Induce faults via clock, voltage, or laser glitching to cause skipped instructions. | S4: Extract secrets such as encryption keys, e.g., from frozen RAM via a cold boot attack. | S5: Use the extracted keys to decrypt and take the model weights."
+ },
+ {
+  "n": 21,
+  "control": "SA-11",
+  "control_title": "Developer Testing and Evaluation",
+  "statement": "Require the developer of the system, system component, or system service, at all post-design stages of the system development life cycle, to:\n  a. Develop and implement a plan for ongoing security and privacy control assessments;\n  b. Perform [Selection: unit; integration; system; regression] testing/evaluation [Assignment: organization-defined frequency to conduct] at [Assignment: organization-defined depth and coverage];\n  c. Produce evidence of the execution of the assessment plan and the results of the testing and evaluation;\n  d. Implement a verifiable flaw remediation process; and\n  e. Correct flaws identified during testing and evaluation.",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3]. Testing includes counterfeit detection, verification of component origins, examination of configuration settings, and physical inspection.",
+  "vector": "MWAV-10",
+  "vector_name": "Intentional backdoors in algorithms, protocols, or products",
+  "steps": "S1: Gain significant influence over a security standard, vendor, or widely used technological infrastructure. | S2: Intentionally introduce a flaw into a security-related algorithm or protocol, such as weakened key sizes or chosen parameters. | S3: Get the flawed product adopted, e.g., by secretly owning a vendor and manipulating its devices. | S4: Use the backdoor key or secret to break the weakened encryption or access control protecting the target. | S5: Decrypt or access the protected model weights and exfiltrate them."
+ },
+ {
+  "n": 22,
+  "control": "AC-4(15)",
+  "control_title": "Detection of Unsanctioned Information",
+  "statement": "When transferring information between different security domains, examine the information for the presence of [Adversarial content (poisoning attempts, jailbreak attempts, adversarial examples)] and prohibit the transfer of such information in accordance with the [Assignment: organization-defined organization-defined security or privacy policy].",
+  "sl5_guidance": "Adversarial content designed to compromise AI models or data center operations constitutes unsanctioned information. Detection applies to all data that could be consumed as input by AI models: training datasets, evaluation data, prompts, code, configuration files, images, audio, video, and structured data. All supported modalities (text, images, video, audio, code, structured data) must be screened regardless of intended use.\n\nOrganizations determine detection thresholds through risk assessment (per RA-3), balancing false positives against false negatives. Risk-based tiering applies stricter thresholds to higher-risk data (e.g., training data, infrastructure code).\n\nDetection systems must resist adversarial bypass attacks. Robust adversarial content detection remains an open research problem; best-available defensive measures are insufficient against sophisticated adversaries. Organizations invest in research and development to advance detection capabilities, understanding that breakthroughs in adversarial robustness are necessary to fully address this threat. Section 1.3 highlights this as a key open question.",
+  "vector": "MWAV-10",
+  "vector_name": "Intentional backdoors in algorithms, protocols, or products",
+  "steps": "S1: Gain significant influence over a security standard, vendor, or widely used technological infrastructure. | S2: Intentionally introduce a flaw into a security-related algorithm or protocol, such as weakened key sizes or chosen parameters. | S3: Get the flawed product adopted, e.g., by secretly owning a vendor and manipulating its devices. | S4: Use the backdoor key or secret to break the weakened encryption or access control protecting the target. | S5: Decrypt or access the protected model weights and exfiltrate them."
+ },
+ {
+  "n": 23,
+  "control": "PE-3(8)",
+  "control_title": "Access Control Vestibules",
+  "statement": "Employ access control vestibules at [All Red Zone entry and exit points].",
+  "sl5_guidance": "All Red Zone entry points use access control vestibules (mantraps) with interlocking doors, multi-factor authentication, and anti-tailgating sensors. Mantraps prevent tailgating\u2014following an authorized person through a door\u2014and credential sharing.",
+  "vector": "MWAV-30",
+  "vector_name": "Military takeover",
+  "steps": "S1: Commit military force, available to state actors or very large criminal organizations, against the facility. | S2: Send armed soldiers to break into the data centers. | S3: Neutralize on-site staff and guards. | S4: Overcome physical barriers and run complex operations inside the facility. | S5: Copy or remove the model weights from the seized systems."
+ },
+ {
+  "n": 24,
+  "control": "AC-2",
+  "control_title": "Account Management",
+  "statement": "a. Define and document the types of accounts allowed and specifically prohibited for use within the system;\n  b. Assign account managers;\n  c. Require [Assignment: organization-defined prerequisites and criteria] for group and role membership;\n  d. Specify:\n    1. Authorized users of the system;\n    2. Group and role membership; and\n    3. Access authorizations (i.e., privileges) and [Assignment: organization-defined attributes (as required)] for each account;\n  e. Require approvals by [Assignment: organization-defined personnel or roles] for requests to create accounts;\n  f. Create, enable, modify, disable, and remove accounts in accordance with [Assignment: organization-defined policy, procedures, prerequisites, and criteria];\n  g. Monitor the use of accounts;\n  h. Notify account managers and [Assignment: organization-defined personnel or roles] within:\n    1. [Assignment: organization-defined time period] when accounts are no longer required;\n    2. [Assignment: organization-defined time period] when users are terminated or transferred; and\n    3. [Assignment: organization-defined time period] when system usage or need-to-know changes for an individual;\n  i. Authorize access to the system based on:\n    1. A valid access authorization;\n    2. Intended system usage; and\n    3. [Assignment: organization-defined attributes (as required)];\n  j. Review accounts for compliance with account management requirements [Assignment: organization-defined frequency];\n  k. Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group; and\n  l. Align account management processes with personnel termination and transfer processes.",
+  "sl5_guidance": "",
+  "vector": "MWAV-19",
+  "vector_name": "Model extraction",
+  "steps": "S1: Obtain ordinary API query access to the target model. | S2: Submit a large volume of queries, since each answer carries information about the weights. | S3: Keep query volume and patterns below detection thresholds while collecting responses. | S4: Infer the weights, or a useful portion such as embedding matrices, from the collected responses."
+ },
+ {
+  "n": 25,
+  "control": "SC-12",
+  "control_title": "Cryptographic Key Establishment and Management",
+  "statement": "Establish and manage cryptographic keys when cryptography is employed within the system in accordance with the following key management requirements: [Assignment: organization-defined requirements].",
+  "sl5_guidance": "",
+  "vector": "MWAV-22",
+  "vector_name": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)",
+  "steps": "S1: Position measurement equipment near the target system, e.g., outside the room, or share resources with it. | S2: Capture leaking emanations such as power draw, electromagnetic, optical, acoustic, or cache signals during key operations. | S3: Analyze the captured signals to recover a decryption or authentication key. | S4: Use the recovered key to decrypt the model weights or authenticate to access them. | S5: Exfiltrate the decrypted weights through a conventional channel."
+ },
+ {
+  "n": 26,
+  "control": "PE-3(8)",
+  "control_title": "Access Control Vestibules",
+  "statement": "Employ access control vestibules at [All Red Zone entry and exit points].",
+  "sl5_guidance": "All Red Zone entry points use access control vestibules (mantraps) with interlocking doors, multi-factor authentication, and anti-tailgating sensors. Mantraps prevent tailgating\u2014following an authorized person through a door\u2014and credential sharing.",
+  "vector": "MWAV-27",
+  "vector_name": "Evasion of physical access control systems",
+  "steps": "S1: Identify the digital systems (cameras, alert systems, digital locks) that physical security depends on. | S2: Find and exploit security vulnerabilities in those systems. | S3: Use access to camera feeds to map security camera blind spots. | S4: Forge or copy keys or keycards for digital locks. | S5: Disable security cameras and enter the facility. | S6: Reach the systems holding the weights and copy them out."
+ },
+ {
+  "n": 27,
+  "control": "SA-21",
+  "control_title": "Developer Screening",
+  "statement": "Require that the developer of [Assignment: organization-defined system, systems component, or system service]:\n  a. Has appropriate access authorizations as determined by assigned [Assignment: organization-defined official government duties] ; and\n  b. Satisfies the following additional personnel screening criteria: [Assignment: organization-defined additional personnel screening criteria].",
+  "sl5_guidance": "Apply SP 800-161 Rev. 1 Update 1 guidance [3] for screening personnel with access to hardware development environments or critical components, including validation processes for both internal developers and key personnel from system integrators. External developer personnel are designated by risk in the same way as internal staff (PS-2).",
+  "vector": "MWAV-30",
+  "vector_name": "Military takeover",
+  "steps": "S1: Commit military force, available to state actors or very large criminal organizations, against the facility. | S2: Send armed soldiers to break into the data centers. | S3: Neutralize on-site staff and guards. | S4: Overcome physical barriers and run complex operations inside the facility. | S5: Copy or remove the model weights from the seized systems."
+ },
+ {
+  "n": 28,
+  "control": "SC-32",
+  "control_title": "System Partitioning",
+  "statement": "Partition the system into [Assignment: organization-defined system components] residing in separate [Selection: physical; logical] domains or environments based on [Assignment: organization-defined circumstances for the physical or logical separation of components].",
+  "sl5_guidance": "Weight Enclaves constitute separate physical and logical domains within the SL5 Network. This partitioning protects covered models from unauthorized access by other SL5 Network components while enabling interactions through managed interfaces per SC-7(21). Separation is enforced through network segmentation, access controls, and physical isolation.",
+  "vector": "MWAV-10",
+  "vector_name": "Intentional backdoors in algorithms, protocols, or products",
+  "steps": "S1: Gain significant influence over a security standard, vendor, or widely used technological infrastructure. | S2: Intentionally introduce a flaw into a security-related algorithm or protocol, such as weakened key sizes or chosen parameters. | S3: Get the flawed product adopted, e.g., by secretly owning a vendor and manipulating its devices. | S4: Use the backdoor key or secret to break the weakened encryption or access control protecting the target. | S5: Decrypt or access the protected model weights and exfiltrate them."
+ },
+ {
+  "n": 29,
+  "control": "SC-7(21)",
+  "control_title": "Isolation of System Components",
+  "statement": "Employ boundary protection mechanisms to isolate [Weight Enclaves (air-gapped subnetworks hosting covered models and weight-accessing systems)] supporting [Model training, inference, fine-tuning, mechanistic interpretability, and other operations requiring direct weight access].",
+  "sl5_guidance": "Weight Enclaves isolate systems requiring direct access to covered models within the SL5 Network. This isolation protects against weight exfiltration while enabling operations such as training, inference, fine-tuning, and mechanistic interpretability. Boundary protection mechanisms enable code deployment and API access while preventing weight exfiltration.\n\nEach Weight Enclave resides in a single physical facility. Multiple Weight Enclaves may be established at different facilities, but may not be directly connected via network. Transfers exceeding the Weight Enclave outbound bandwidth limit must occur via encrypted physical media with appropriate physical safeguards. This has significant implications for geographically distributed training; Section 1.3 highlights this as a key open question.\n\nSystems not requiring direct weight access operate outside Weight Enclaves, including lower-risk models. Weight Enclaves execute only authorized software (CM-7(5)).",
+  "vector": "MWAV-19",
+  "vector_name": "Model extraction",
+  "steps": "S1: Obtain ordinary API query access to the target model. | S2: Submit a large volume of queries, since each answer carries information about the weights. | S3: Keep query volume and patterns below detection thresholds while collecting responses. | S4: Infer the weights, or a useful portion such as embedding matrices, from the collected responses."
+ },
+ {
+  "n": 30,
+  "control": "CM-7(5)",
+  "control_title": "Authorized Software \u2014 Allow-by-exception",
+  "statement": "(a) Identify [Assignment: organization-defined software programs];\n  (b) Employ a deny-all, permit-by-exception policy to allow the execution of authorized software programs on the system; and\n  (c) Review and update the list of authorized software programs [Assignment: organization-defined frequency].",
+  "sl5_guidance": "Weight Enclaves employ deny-all, permit-by-exception policies ensuring only vetted code executes with direct access to covered models. Authorized software undergoes testing and evaluation appropriate to the nation-state threat model (see SA-11) and cryptographic signing per SC-12 before deployment. Interactive coding environments are prohibited within Weight Enclaves; all code must complete testing and signing before enclave deployment.\n\nThe broader SL5 Network (outside Weight Enclaves) supports rapid prototyping and experimentation by enabling the execution of code that has not passed the full human review process. A primary use case is automated AI R&D where covered models generate and execute research experiments; these experiments execute in confined physical or virtual machine environments with limited privileges in the broader SL5 Network, not within Weight Enclaves. Organizations apply allow-by-exception principles for software executing outside confined environments, balancing development velocity with security.",
+  "vector": "MWAV-22",
+  "vector_name": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)",
+  "steps": "S1: Position measurement equipment near the target system, e.g., outside the room, or share resources with it. | S2: Capture leaking emanations such as power draw, electromagnetic, optical, acoustic, or cache signals during key operations. | S3: Analyze the captured signals to recover a decryption or authentication key. | S4: Use the recovered key to decrypt the model weights or authenticate to access them. | S5: Exfiltrate the decrypted weights through a conventional channel."
+ }
+]
