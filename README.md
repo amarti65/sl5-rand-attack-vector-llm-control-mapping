@@ -8,7 +8,7 @@ Can an LLM map the SL5 Standard's security controls to the state-level attack ve
 
 This repository holds the report, slides, code, prompts, run outputs and research record for a project written for the [Apart Research x SL5 Threat Intelligence & Threat Modelling Hackathon](https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026) (December 4–6, 2026), Track 2: Threat Modelling. It takes up one of the hackathon's suggested questions: can an LLM map each SL5 control to the RAND attack vectors it addresses, in a form an expert can check mapping by mapping, and where does it go wrong?
 
-**Authors:** Anthony Martini, Ariana Caiati (Independent)
+**Authors:** Anthony Martini, [Ariana Caiati](https://github.com/ariana-rcc) (Independent)
 
 ## Summary
 
