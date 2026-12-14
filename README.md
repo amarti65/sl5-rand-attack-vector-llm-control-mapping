@@ -1,10 +1,10 @@
 # Consistent but Unvalidated: LLM security control mapping for frontier AI infrastructure
 
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2F%20CC%20BY%204.0-blue)](#sources-and-licenses)
-[![Predictions: logged before the runs](https://img.shields.io/badge/predictions-logged%20before%20the%20runs-brightgreen)](#predictions-written-before-the-runs)
+[![Predictions: logged before the runs](https://img.shields.io/badge/predictions-logged%20before%20runs-brightgreen)](#predictions-written-before-the-runs)
 [![Mapping: 60 controls x 7 vectors](https://img.shields.io/badge/mapping-60%20controls%20%C3%97%207%20vectors-informational)](#summary)
 [![Standard: SL5 v0.1.4](https://img.shields.io/badge/standard-SL5%20v0.1.4-8A2BE2)](https://arxiv.org/abs/2605.08449)
-[![Attack vectors: RAND RR-A2849-1](https://img.shields.io/badge/attack%20vectors-RAND%20RR--A2849--1-orange)](https://www.rand.org/t/RRA2849-1)
+[![Attack vectors: RAND RR-A2849-1](https://img.shields.io/badge/vectors-RAND-orange)](https://www.rand.org/t/RRA2849-1)
 
 ![Project image](assets/project-image.png)
 
